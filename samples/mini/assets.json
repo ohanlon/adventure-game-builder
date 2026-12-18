@@ -1,0 +1,25 @@
+{
+  "formatVersion": "1.0.0",
+  "assets": [
+    {
+      "id": "bg",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#445566",
+        "label": "arena"
+      }
+    },
+    {
+      "id": "coin_icon",
+      "kind": "image",
+      "width": 16,
+      "height": 16,
+      "placeholder": {
+        "color": "#ffd700",
+        "label": "c"
+      }
+    }
+  ]
+}

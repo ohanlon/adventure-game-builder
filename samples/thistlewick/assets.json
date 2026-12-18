@@ -1,0 +1,214 @@
+{
+  "formatVersion": "1.0.0",
+  "assets": [
+    {
+      "id": "bg_hall",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#8aa6c1",
+        "label": "Front Hall"
+      }
+    },
+    {
+      "id": "bg_library",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#a98a6b",
+        "label": "Library"
+      }
+    },
+    {
+      "id": "bg_kitchen",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#c9c27a",
+        "label": "Kitchen"
+      }
+    },
+    {
+      "id": "bg_cellar",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#5b5b6e",
+        "label": "Cellar"
+      }
+    },
+    {
+      "id": "bg_garden",
+      "kind": "image",
+      "width": 480,
+      "height": 200,
+      "placeholder": {
+        "color": "#7fb069",
+        "label": "Garden"
+      }
+    },
+    {
+      "id": "end_win",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#f4d35e",
+        "label": "THE END"
+      }
+    },
+    {
+      "id": "end_dog",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#a63d40",
+        "label": "MAULED"
+      }
+    },
+    {
+      "id": "end_oil",
+      "kind": "image",
+      "width": 320,
+      "height": 200,
+      "placeholder": {
+        "color": "#222222",
+        "label": "OILED"
+      }
+    },
+    {
+      "id": "dog_awake",
+      "kind": "image",
+      "width": 40,
+      "height": 28,
+      "placeholder": {
+        "color": "#6b4226",
+        "label": "Duchess"
+      }
+    },
+    {
+      "id": "dog_asleep",
+      "kind": "image",
+      "width": 40,
+      "height": 18,
+      "placeholder": {
+        "color": "#6b4226",
+        "label": "zzz"
+      }
+    },
+    {
+      "id": "icon_duster",
+      "kind": "image",
+      "width": 24,
+      "height": 24,
+      "placeholder": {
+        "color": "#e0e0e0",
+        "label": "duster"
+      }
+    },
+    {
+      "id": "icon_note",
+      "kind": "image",
+      "width": 24,
+      "height": 24,
+      "placeholder": {
+        "color": "#e0e0e0",
+        "label": "note"
+      }
+    },
+    {
+      "id": "icon_cellar_key",
+      "kind": "image",
+      "width": 24,
+      "height": 24,
+      "placeholder": {
+        "color": "#e0e0e0",
+        "label": "cellar_key"
+      }
+    },
+    {
+      "id": "icon_brandy",
+      "kind": "image",
+      "width": 24,
+      "height": 24,
+      "placeholder": {
+        "color": "#e0e0e0",
+        "label": "brandy"
+      }
+    },
+    {
+      "id": "icon_sausage",
+      "kind": "image",
+      "width": 24,
+      "height": 24,
+      "placeholder": {
+        "color": "#e0e0e0",
+        "label": "sausage"
+      }
+    },
+    {
+      "id": "icon_trousers",
+      "kind": "image",
+      "width": 24,
+      "height": 24,
+      "placeholder": {
+        "color": "#e0e0e0",
+        "label": "trousers"
+      }
+    },
+    {
+      "id": "dolly_sprite",
+      "kind": "spritesheet",
+      "width": 24,
+      "height": 40,
+      "frames": 4,
+      "placeholder": {
+        "color": "#3a6ea5",
+        "label": "dolly"
+      }
+    },
+    {
+      "id": "lady_sprite",
+      "kind": "spritesheet",
+      "width": 24,
+      "height": 40,
+      "frames": 4,
+      "placeholder": {
+        "color": "#b5179e",
+        "label": "lady"
+      }
+    },
+    {
+      "id": "cook_sprite",
+      "kind": "spritesheet",
+      "width": 24,
+      "height": 40,
+      "frames": 4,
+      "placeholder": {
+        "color": "#c97b3a",
+        "label": "cook"
+      }
+    },
+    {
+      "id": "mus_manor",
+      "kind": "music",
+      "placeholder": {
+        "label": "manor theme",
+        "durationMs": 2000
+      }
+    },
+    {
+      "id": "sfx_door",
+      "kind": "audio",
+      "placeholder": {
+        "label": "door creak",
+        "durationMs": 500
+      }
+    }
+  ]
+}

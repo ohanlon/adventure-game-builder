@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/save.schema.json",
+  "title": "Save file",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "gameId",
+    "gameVersion",
+    "contentHash",
+    "tick",
+    "state"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "gameId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "gameVersion": {
+      "type": "string"
+    },
+    "contentHash": {
+      "type": "string",
+      "description": "SHA-256 over canonical game data; mismatch -> warn, attempt migration by id."
+    },
+    "tick": {
+      "type": "integer"
+    },
+    "label": {
+      "type": "string"
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "room",
+        "player",
+        "vars",
+        "inventory",
+        "awarded",
+        "visited",
+        "rng"
+      ],
+      "properties": {
+        "room": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "player": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "vars": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/literal"
+          }
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "awarded": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "visited": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "firedRules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "chosen": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "'dialogue/node/option' strings."
+        },
+        "chars": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "room",
+              "at",
+              "dir",
+              "visible"
+            ],
+            "properties": {
+              "room": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "at": {
+                "$ref": "common.schema.json#/$defs/point"
+              },
+              "dir": {
+                "$ref": "common.schema.json#/$defs/direction"
+              },
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "hotspots": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "description": "'room/id' -> enabled, only where it differs from data."
+        },
+        "exits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "state": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "timers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "description": "Ticks remaining."
+          }
+        },
+        "fallbackCounters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "music": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rng": {
+          "type": "integer"
+        },
+        "scroll": {
+          "type": "integer"
+        },
+        "inputLocked": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

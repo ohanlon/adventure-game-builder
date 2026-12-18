@@ -1,0 +1,32 @@
+{
+  "formatVersion": "1.0.0",
+  "note": "Response vs fallback, wildcard rule, once, add/set, interpolation, custom action+condition, timer, award, skip, die + retry, input ignored after retry/outside ending.",
+  "steps": [
+    {"untilIdle": 1500},
+    {"interact": {"verb": "look", "target": "hotspot:arena/sign"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "look", "target": "room:arena"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "look", "target": "room:arena"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "use", "target": "exit:arena/to_side"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "use", "target": "hotspot:arena/chest"}},
+    {"advance": 20},
+    {"skip": true},
+    {"untilIdle": 1500},
+    {"advance": 40},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "use", "target": "hotspot:arena/chest"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "use", "target": "hotspot:arena/sign"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "look", "target": "room:arena"}},
+    {"retry": true},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "look", "target": "room:arena"}},
+    {"untilIdle": 1500},
+    {"retry": true},
+    {"untilIdle": 1500}
+  ]
+}

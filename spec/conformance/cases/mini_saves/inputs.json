@@ -1,0 +1,17 @@
+{
+  "formatVersion": "1.0.0",
+  "note": "Save only when idle, restore round-trip, hash equality, invalid slot ignored.",
+  "steps": [
+    {"untilIdle": 1500},
+    {"interact": {"verb": "use", "target": "hotspot:arena/chest"}},
+    {"save": 1},
+    {"advance": 5},
+    {"pointer": {"x": 150, "y": 150}},
+    {"untilIdle": 1500},
+    {"save": 2},
+    {"restore": 1},
+    {"advance": 3},
+    {"restore": 9},
+    {"restore": 2}
+  ]
+}

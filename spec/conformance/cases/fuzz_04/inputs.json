@@ -1,0 +1,447 @@
+{
+ "formatVersion": "1.0.0",
+ "note": "see case.json",
+ "steps": [
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "type": "take portrait"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "interact": {
+    "verb": "talk",
+    "target": "hotspot:library/spare_key"
+   }
+  },
+  {
+   "selectItem": "cellar_key"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 74,
+    "y": 108,
+    "button": "left"
+   }
+  },
+  {
+   "advance": 30
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "talk",
+    "target": "exit:kitchen/hall_door"
+   }
+  },
+  {
+   "selectItem": "trousers"
+  },
+  {
+   "advance": 30
+  },
+  {
+   "pointer": {
+    "x": 323,
+    "y": 122,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": "brandy"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 0
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "exit:hall/cellar_door"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 1
+  },
+  {
+   "type": "take brandy"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "pointer": {
+    "x": 180,
+    "y": 75,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "look at stove on cook"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "talk",
+    "target": "exit:kitchen/garden_door"
+   }
+  },
+  {
+   "skip": true
+  },
+  {
+   "skip": true
+  },
+  {
+   "restore": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 7
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "hotspot:garden/trousers",
+    "with": "item:duster"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 73,
+    "y": 105,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "char:lady",
+    "with": "item:note"
+   }
+  },
+  {
+   "pointer": {
+    "x": 221,
+    "y": 81,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 3
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 327,
+    "y": 123,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "talk"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 128,
+    "y": 59,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "room:hall"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "take the stove"
+  },
+  {
+   "save": 99
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 2
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "take",
+    "target": "char:cook",
+    "with": "item:duster"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 74,
+    "y": 171,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 217,
+    "y": 78,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 2
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "save": 99
+  },
+  {
+   "pointer": {
+    "x": 309,
+    "y": 101,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "talk",
+    "target": "room:kitchen"
+   }
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "item:trousers",
+    "with": "item:cellar_key"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": "sausage"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "take",
+    "target": "hotspot:kitchen/stove"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 239,
+    "y": 158,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "take",
+    "target": "hotspot:cellar/brandy_bottle"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 306,
+    "y": 101,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "save": 2
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 223,
+    "y": 75,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 161,
+    "y": 72,
+    "button": "right"
+   }
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "pointer": {
+    "x": 86,
+    "y": 77,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 163,
+    "y": 72,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "exit:kitchen/hall_door"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": "trousers"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "hotspot:hall/duster",
+    "with": "item:brandy"
+   }
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "untilIdle": 1500
+  }
+ ]
+}

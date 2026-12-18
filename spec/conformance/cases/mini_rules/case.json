@@ -1,0 +1,4 @@
+{
+  "project": "samples/mini",
+  "note": "Response vs fallback, wildcard rule, once, add/set, interpolation, custom action+condition, timer, award, skip, die + retry, input ignored after retry/outside ending."
+}

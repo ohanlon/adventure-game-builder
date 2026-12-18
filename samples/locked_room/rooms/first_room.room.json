@@ -1,0 +1,276 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "first_room",
+  "name": "room.first_room.name.t1",
+  "background": "bg_first_room",
+  "walkable": [
+    {
+      "id": "floor",
+      "polygon": [[20, 125], [300, 125], [300, 190], [20, 190]],
+      "holes": [[[110, 148], [210, 148], [210, 182], [110, 182]]]
+    }
+  ],
+  "scaling": [[120, 70], [190, 110]],
+  "markers": [
+    {
+      "id": "start",
+      "at": [50, 165],
+      "dir": "e"
+    }
+  ],
+  "firstEnterMarker": "start",
+  "hotspots": [
+    {
+      "id": "left_window",
+      "name": "room.first_room.hotspot.left_window.name.t1",
+      "polygon": [[54, 54], [86, 54], [86, 86], [54, 86]],
+      "walkTo": [70, 125],
+      "responses": {
+        "look": "room.first_room.hotspot.left_window.look.t1",
+        "use": "room.first_room.hotspot.left_window.use.t1"
+      }
+    },
+    {
+      "id": "right_window",
+      "name": "room.first_room.hotspot.right_window.name.t1",
+      "polygon": [[234, 54], [266, 54], [266, 86], [234, 86]],
+      "walkTo": [250, 125],
+      "responses": {
+        "look": "room.first_room.hotspot.right_window.look.t1",
+        "use": "room.first_room.hotspot.right_window.use.t1"
+      }
+    },
+    {
+      "id": "door",
+      "name": "room.first_room.hotspot.door.name.t1",
+      "polygon": [[140, 38], [180, 38], [180, 118], [140, 118]],
+      "walkTo": [160, 125],
+      "responses": {
+        "look": "room.first_room.hotspot.door.look.t1",
+        "use": "room.first_room.hotspot.door.use.t1"
+      }
+    },
+    {
+      "id": "table",
+      "name": "room.first_room.hotspot.table.name.t1",
+      "polygon": [[110, 140], [210, 140], [210, 182], [110, 182]],
+      "walkTo": [160, 188],
+      "responses": {
+        "look": "room.first_room.hotspot.table.look.t1",
+        "use": "room.first_room.hotspot.table.use.t1"
+      }
+    },
+    {
+      "id": "soap",
+      "name": "room.first_room.hotspot.soap.name.t1",
+      "polygon": [[140, 132], [160, 132], [160, 140], [140, 140]],
+      "walkTo": [160, 188],
+      "responses": {
+        "look": "room.first_room.hotspot.soap.look.t1"
+      }
+    },
+    {
+      "id": "key",
+      "name": "room.first_room.hotspot.key.name.t1",
+      "polygon": [[143, 136], [157, 136], [157, 140], [143, 140]],
+      "walkTo": [160, 188],
+      "responses": {
+        "look": "room.first_room.hotspot.key.look.t1"
+      },
+      "enabled": false
+    }
+  ],
+  "props": [
+    {
+      "id": "left_window",
+      "at": [70, 70],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "left_window"
+        }
+      }
+    },
+    {
+      "id": "right_window",
+      "at": [250, 70],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "right_window"
+        }
+      }
+    },
+    {
+      "id": "door",
+      "at": [160, 118],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "door"
+        },
+        "open": {
+          "asset": "door_open"
+        }
+      }
+    },
+    {
+      "id": "left_leg",
+      "at": [118, 180],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "left_leg"
+        }
+      }
+    },
+    {
+      "id": "right_leg",
+      "at": [202, 180],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "right_leg"
+        }
+      }
+    },
+    {
+      "id": "table",
+      "at": [160, 150],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "table"
+        }
+      }
+    },
+    {
+      "id": "soap",
+      "at": [150, 140],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "soap"
+        }
+      }
+    },
+    {
+      "id": "key",
+      "at": [150, 140],
+      "state": "default",
+      "states": {
+        "default": {
+          "asset": "key"
+        }
+      },
+      "visible": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "intro",
+      "on": {
+        "type": "room.firstEnter"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "room.first_room.rule.intro.t1"
+        }
+      ]
+    },
+    {
+      "id": "move_soap",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:soap"
+      },
+      "do": [
+        {
+          "do": "disableHotspot",
+          "target": "hotspot:soap"
+        },
+        {
+          "do": "setVisible",
+          "target": "prop:soap",
+          "visible": false
+        },
+        {
+          "do": "setVisible",
+          "target": "prop:key",
+          "visible": true
+        },
+        {
+          "do": "enableHotspot",
+          "target": "hotspot:key"
+        },
+        {
+          "do": "narrate",
+          "text": "room.first_room.rule.soap.t1"
+        }
+      ]
+    },
+    {
+      "id": "take_key",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:key"
+      },
+      "do": [
+        {
+          "do": "giveItem",
+          "item": "key"
+        },
+        {
+          "do": "disableHotspot",
+          "target": "hotspot:key"
+        },
+        {
+          "do": "setVisible",
+          "target": "prop:key",
+          "visible": false
+        },
+        {
+          "do": "narrate",
+          "text": "room.first_room.rule.key.t1"
+        }
+      ]
+    },
+    {
+      "id": "unlock_door",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "hotspot:door",
+        "with": "item:key"
+      },
+      "when": {
+        "var": "door_open",
+        "op": "==",
+        "value": false
+      },
+      "do": [
+        {
+          "do": "set",
+          "var": "door_open",
+          "value": true
+        },
+        {
+          "do": "setProp",
+          "target": "prop:door",
+          "state": "open"
+        },
+        {
+          "do": "narrate",
+          "text": "room.first_room.rule.open.t1"
+        },
+        {
+          "do": "endGame",
+          "ending": "free"
+        }
+      ]
+    }
+  ]
+}

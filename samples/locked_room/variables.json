@@ -1,0 +1,10 @@
+{
+  "formatVersion": "1.0.0",
+  "variables": [
+    {
+      "id": "door_open",
+      "type": "bool",
+      "initial": false
+    }
+  ]
+}

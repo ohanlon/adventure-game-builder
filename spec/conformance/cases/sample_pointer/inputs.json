@@ -1,0 +1,32 @@
+{
+  "formatVersion": "1.0.0",
+  "note": "Icon bar, inventory panel, item cursor, right-click verb cycling, walk-first interactions, exit by walking.",
+  "steps": [
+    {"untilIdle": 1500},
+    {"pointer": {"x": 138, "y": 10}},
+    {"pointer": {"x": 75, "y": 105}},
+    {"untilIdle": 1500},
+    {"pointer": {"x": 170, "y": 10}},
+    {"pointer": {"x": 10, "y": 34}},
+    {"pointer": {"x": 140, "y": 60}},
+    {"untilIdle": 1500},
+    {"pointer": {"x": 170, "y": 10}},
+    {"pointer": {"x": 10, "y": 34}},
+    {"pointer": {"x": 10, "y": 34}},
+    {"selectItem": null},
+    {"selectVerb": "walk"},
+    {"pointer": {"x": 250, "y": 180}},
+    {"untilIdle": 1500},
+    {"pointer": {"x": 0, "y": 0, "button": "right"}},
+    {"pointer": {"x": 0, "y": 0, "button": "right"}},
+    {"pointer": {"x": 140, "y": 60}},
+    {"untilIdle": 1500},
+    {"selectVerb": "walk"},
+    {"pointer": {"x": 10, "y": 100}},
+    {"untilIdle": 1500},
+    {"selectVerb": "talk"},
+    {"selectVerb": "walk"},
+    {"pointer": {"x": 200, "y": 80}},
+    {"untilIdle": 1500}
+  ]
+}

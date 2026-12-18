@@ -1,0 +1,4 @@
+{
+  "project": "samples/mini",
+  "note": "Pathfinding around a hole, snap, regions, exit transitions, text wrap and layout, scaling."
+}

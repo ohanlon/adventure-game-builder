@@ -1,0 +1,20 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "kitchen",
+  "name": "room.kitchen.name",
+  "background": "bg_kitchen",
+  "walkable": [{ "id": "floor", "polygon": [[20,120],[300,120],[300,190],[20,190]], "holes": [[[140,140],[180,140],[180,160],[140,160]]] }],
+  "markers": [{ "id": "door", "at": [40,180], "dir": "e" }],
+  "hotspots": [{ "id": "sausages", "name": "room.kitchen.hotspot.sausages.name", "polygon": [[200,60],[240,60],[240,90],[200,90]],
+                 "walkTo": [220,125], "responses": { "look": "room.kitchen.hotspot.sausages.look" } }],
+  "rules": [{
+    "id": "give_note_cook", "on": { "type": "interact", "verb": "use", "target": "char:cook", "with": "item:note" },
+    "when": { "not": { "var": "cook_away", "op": "==", "value": true } }, "once": true,
+    "do": [
+      { "do": "say", "who": "cook", "text": "room.kitchen.cook.blush" },
+      { "do": "removeItem", "item": "note" },
+      { "do": "set", "var": "cook_away", "value": true },
+      { "do": "award", "award": "cook_distracted" },
+      { "do": "if", "when": { "has": "sausage" }, "then": [ { "do": "narrate", "text": "room.kitchen.greedy" } ] }
+    ]}]
+}

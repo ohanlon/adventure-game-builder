@@ -1,0 +1,453 @@
+{
+ "formatVersion": "1.0.0",
+ "note": "see case.json",
+ "steps": [
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "look door"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 223,
+    "y": 181,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "pointer": {
+    "x": 307,
+    "y": 102,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 199,
+    "y": 159,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 166,
+    "y": 171,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "chooseOption": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "advance": 2
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "type": "use cook"
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 51,
+    "y": 65,
+    "button": "left"
+   }
+  },
+  {
+   "chooseOption": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 347,
+    "y": 130,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "take",
+    "target": "exit:hall/cellar_door"
+   }
+  },
+  {
+   "advance": 2
+  },
+  {
+   "type": "give portrait on the room"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "char:cook",
+    "with": "item:brandy"
+   }
+  },
+  {
+   "selectItem": "sausage"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 158,
+    "y": 121,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "talk",
+    "target": "char:cook"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 131,
+    "y": 148,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 324,
+    "y": 119,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "hotspot:hall/portrait"
+   }
+  },
+  {
+   "pointer": {
+    "x": 309,
+    "y": 100,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "restore": 3
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": "trousers"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "hotspot:hall/portrait"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 3
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 241,
+    "y": 154,
+    "button": "right"
+   }
+  },
+  {
+   "pointer": {
+    "x": 219,
+    "y": 77,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "inventory cook"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "save": 1
+  },
+  {
+   "pointer": {
+    "x": 315,
+    "y": 152,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "hotspot:library/bookshelf",
+    "with": "item:cellar_key"
+   }
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "exit:garden/kitchen_door"
+   }
+  },
+  {
+   "pointer": {
+    "x": 90,
+    "y": 72,
+    "button": "right"
+   }
+  },
+  {
+   "pointer": {
+    "x": 267,
+    "y": 36,
+    "button": "left"
+   }
+  },
+  {
+   "type": "talk to the room"
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "exit:kitchen/hall_door",
+    "with": "item:cellar_key"
+   }
+  },
+  {
+   "advance": 120
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "selectItem": "duster"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "use key"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 243,
+    "y": 156,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "look stove"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 90,
+    "y": 76,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "open the room"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 30
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "exit:kitchen/garden_door"
+   }
+  },
+  {
+   "pointer": {
+    "x": 286,
+    "y": 101,
+    "button": "left"
+   }
+  },
+  {
+   "type": "dance brandy"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 120
+  },
+  {
+   "restore": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "hotspot:hall/portrait"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "char:lady"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 133,
+    "y": 76,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "pointer": {
+    "x": 177,
+    "y": 77,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 10,
+    "y": 100,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "untilIdle": 1500
+  }
+ ]
+}

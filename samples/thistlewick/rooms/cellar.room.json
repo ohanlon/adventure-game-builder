@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "cellar",
+  "name": "room.cellar.name",
+  "background": "bg_cellar",
+  "firstEnterMarker": "from_hall",
+  "walkable": [
+    {
+      "id": "floor",
+      "polygon": [[20, 125], [300, 125], [300, 190], [20, 190]]
+    }
+  ],
+  "scaling": [[120, 70], [190, 110]],
+  "markers": [
+    {
+      "id": "from_hall",
+      "at": [60, 150],
+      "dir": "e"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "rack",
+      "name": "hotspot.rack.name",
+      "polygon": [[120, 50], [200, 50], [200, 100], [120, 100]],
+      "walkTo": [160, 125],
+      "responses": {
+        "look": "hotspot.rack.look"
+      }
+    },
+    {
+      "id": "brandy_bottle",
+      "name": "hotspot.brandy_bottle.name",
+      "polygon": [[125, 60], [140, 60], [140, 90], [125, 90]],
+      "walkTo": [132, 125],
+      "responses": {
+        "look": "hotspot.brandy_bottle.look"
+      }
+    },
+    {
+      "id": "odd_bottle",
+      "name": "hotspot.odd_bottle.name",
+      "polygon": [[170, 60], [185, 60], [185, 90], [170, 90]],
+      "walkTo": [178, 125],
+      "responses": {
+        "look": "hotspot.odd_bottle.look"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "id": "stairs",
+      "name": "exit.stairs.name",
+      "polygon": [[30, 40], [60, 40], [60, 110], [30, 110]],
+      "toRoom": "hall",
+      "toMarker": "from_cellar",
+      "walkTo": [45, 125]
+    }
+  ],
+  "rules": [
+    {
+      "id": "take_brandy",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:brandy_bottle"
+      },
+      "do": [
+        {
+          "do": "giveItem",
+          "item": "brandy"
+        },
+        {
+          "do": "disableHotspot",
+          "target": "hotspot:brandy_bottle"
+        },
+        {
+          "do": "narrate",
+          "text": "cellar.brandy"
+        },
+        {
+          "do": "award",
+          "award": "got_brandy"
+        }
+      ]
+    },
+    {
+      "id": "drink_odd",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "hotspot:odd_bottle"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "cellar.oil"
+        },
+        {
+          "do": "die",
+          "ending": "lamp_oil"
+        }
+      ]
+    },
+    {
+      "id": "take_odd",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:odd_bottle"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "cellar.oil2"
+        },
+        {
+          "do": "die",
+          "ending": "lamp_oil"
+        }
+      ]
+    }
+  ]
+}

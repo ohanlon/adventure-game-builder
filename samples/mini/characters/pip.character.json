@@ -1,0 +1,9 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "pip",
+  "name": "char.pip",
+  "isPlayer": true,
+  "height": 30,
+  "walkSpeed": 90,
+  "speechColor": "#ffffff"
+}

@@ -1,0 +1,4 @@
+{
+  "project": "samples/mini",
+  "note": "Save only when idle, restore round-trip, hash equality, invalid slot ignored."
+}

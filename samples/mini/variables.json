@@ -1,0 +1,20 @@
+{
+  "formatVersion": "1.0.0",
+  "variables": [
+    {
+      "id": "coins",
+      "type": "int",
+      "initial": 3
+    },
+    {
+      "id": "name",
+      "type": "string",
+      "initial": "Pip"
+    },
+    {
+      "id": "flag",
+      "type": "bool",
+      "initial": false
+    }
+  ]
+}

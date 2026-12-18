@@ -1,0 +1,27 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "lady",
+  "name": "char.lady.name",
+  "speechColor": "#ff9ee8",
+  "height": 40,
+  "walkSpeed": 50,
+  "polygonHalfWidth": 10,
+  "startRoom": "hall",
+  "startAt": [230, 150],
+  "animations": {
+    "idle_s": {
+      "asset": "lady_sprite",
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "wave": {
+      "asset": "lady_sprite",
+      "frames": 4,
+      "fps": 8
+    }
+  },
+  "responses": {
+    "look": "char.lady.look"
+  }
+}

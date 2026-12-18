@@ -1,0 +1,4 @@
+{
+  "project": "samples/thistlewick",
+  "note": "Save refused during a dialogue choice, restore returns to the saved hash."
+}

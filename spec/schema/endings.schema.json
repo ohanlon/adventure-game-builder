@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/endings.schema.json",
+  "title": "Endings and death screens (endings.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "endings"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "endings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "death",
+              "failure",
+              "win"
+            ]
+          },
+          "title": {
+            "$ref": "common.schema.json#/$defs/textKey"
+          },
+          "text": {
+            "$ref": "common.schema.json#/$defs/textKey"
+          },
+          "image": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "music": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "retry": {
+            "type": "boolean",
+            "default": true,
+            "description": "Offer instant retry from the autosave."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

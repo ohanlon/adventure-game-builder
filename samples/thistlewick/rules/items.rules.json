@@ -1,0 +1,38 @@
+{
+  "formatVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "soak_sausage",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "item:brandy",
+        "with": "item:sausage"
+      },
+      "when": {
+        "var": "sausage_soaked",
+        "op": "==",
+        "value": false
+      },
+      "do": [
+        {
+          "do": "set",
+          "var": "sausage_soaked",
+          "value": true
+        },
+        {
+          "do": "removeItem",
+          "item": "brandy"
+        },
+        {
+          "do": "narrate",
+          "text": "items.soak"
+        },
+        {
+          "do": "award",
+          "award": "sausage_soaked"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 5,
+  "VersionName": "0.5.0",
+  "FriendlyName": "QuipQuest",
+  "Description": "Plays QuipQuest adventure game projects (JSON data). The core is engine-neutral C++ that passes the shared conformance suite; the game mode, HUD and player controller are a thin adapter.",
+  "Category": "Games",
+  "CreatedBy": "QuipQuest",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "Modules": [
+    { "Name": "QuipQuestCore", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "QuipQuestRuntime", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}

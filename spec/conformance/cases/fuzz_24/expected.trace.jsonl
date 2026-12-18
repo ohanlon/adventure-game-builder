@@ -1,0 +1,513 @@
+{"ev":"step","n":0,"tick":0}
+{"ev":"room.enter","firstEnter":true,"marker":"start","room":"hall","tick":0}
+{"asset":"mus_manor","ev":"music","loop":true,"tick":0}
+{"ev":"rule.fired","rule":"hall_intro","scope":"room","tick":0}
+{"ev":"narrate","key":"hall.intro","lines":["Thistlewick Hall, five o'clock.","The guests arrive at six and his","lordship's trousers have left","without him."],"rect":[64,28,192,36],"tick":0,"ticks":214,"who":"narrator"}
+{"ev":"checkpoint","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","slot":0,"tick":214}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":215}
+{"ev":"step","n":1,"tick":215}
+{"ev":"input","kind":"interact","target":"hotspot:hall/duster","tick":215,"verb":"take","with":""}
+{"ev":"interaction","target":"hotspot:hall/duster","tick":215,"verb":"take","via":"rule:take_duster"}
+{"ev":"rule.fired","rule":"take_duster","scope":"room","tick":215}
+{"ev":"inv.add","item":"duster","tick":215}
+{"ev":"hotspot.enabled","target":"hotspot:hall/duster","tick":215,"value":false}
+{"ev":"narrate","key":"hall.take_duster","lines":["You take the duster. Every butler","needs a weapon of choice."],"rect":[61,28,198,18],"tick":215,"ticks":118,"who":"narrator"}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":216}
+{"ev":"step","n":2,"tick":216}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":334}
+{"ev":"step","n":3,"tick":334}
+{"ev":"input","kind":"interact","target":"hotspot:hall/portrait","tick":334,"verb":"use","with":"item:duster"}
+{"ev":"interaction","target":"hotspot:hall/portrait","tick":334,"verb":"use","via":"rule:dust_portrait","with":"item:duster"}
+{"ev":"rule.fired","rule":"dust_portrait","scope":"room","tick":334}
+{"ev":"narrate","key":"hall.dust","lines":["You dust the portrait with","vigour. A scented note flutters","out of the frame. Even the dead","have admirers."],"rect":[67,28,186,36],"tick":334,"ticks":210,"who":"narrator"}
+{"ev":"state.hash","hash":"f29ccf8f4faa12bdc51566af822ece50f638b39d6a7c83289fcd7e47d15e602a","tick":335}
+{"ev":"step","n":4,"tick":335}
+{"ev":"inv.add","item":"note","tick":544}
+{"award":"note_found","ev":"score","points":5,"tick":544,"total":5}
+{"ev":"state.hash","hash":"8ee7e354ab5552616292b44e5a390100d048954f12165f5d3ef640d9511e045c","tick":545}
+{"ev":"step","n":5,"tick":545}
+{"ev":"input","kind":"interact","target":"item:note","tick":545,"verb":"look","with":""}
+{"ev":"interaction","target":"item:note","tick":545,"verb":"look","via":"response"}
+{"ev":"narrate","key":"item.note.look","lines":["\"Meet me in the cellar. Bring the","good brandy. -H.\" It smells of","lavender and poor decisions."],"rect":[61,28,198,27],"tick":545,"ticks":186,"who":"narrator"}
+{"ev":"state.hash","hash":"8ee7e354ab5552616292b44e5a390100d048954f12165f5d3ef640d9511e045c","tick":546}
+{"ev":"step","n":6,"tick":546}
+{"ev":"state.hash","hash":"8ee7e354ab5552616292b44e5a390100d048954f12165f5d3ef640d9511e045c","tick":732}
+{"ev":"step","n":7,"tick":732}
+{"ev":"input","kind":"interact","target":"char:lady","tick":732,"verb":"talk","with":""}
+{"ev":"interaction","target":"char:lady","tick":732,"verb":"talk","via":"rule:talk_lady"}
+{"ev":"rule.fired","rule":"talk_lady","scope":"room","tick":732}
+{"dialogue":"lady_chat","ev":"dialogue.start","tick":732}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":732}
+{"ev":"say","key":"dlg.lady.greet","lines":["Dolly, darling. You look","positively furtive. It suits you."],"rect":[118,93,198,18],"tick":732,"ticks":116,"who":"lady"}
+{"ev":"state.hash","hash":"34ead660f94bbc9f1aa9356b05d3ea770d401b7e2bc76d8a248d6a991ed354a9","tick":733}
+{"ev":"step","n":8,"tick":733}
+{"ev":"var.set","new":true,"old":false,"tick":848,"var":"lady_met"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"trousers","key":"dlg.lady.opt.trousers"},{"id":"flatter","key":"dlg.lady.opt.flatter"},{"id":"insult","key":"dlg.lady.opt.insult"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":848}
+{"ev":"state.hash","hash":"f1ed00a4ac55739c05e62cdc839b1c2da226731fda513c4a7c8615d399918595","tick":849}
+{"ev":"step","n":9,"tick":849}
+{"ev":"input","index":0,"kind":"chooseOption","tick":849}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":0,"node":"menu","option":"trousers","tick":849}
+{"ev":"say","key":"dlg.lady.trousers","lines":["Last seen being dragged into the","garden by Duchess. She has a","weakness for tweed."],"rect":[124,84,192,27],"tick":849,"ticks":162,"who":"lady"}
+{"ev":"state.hash","hash":"914e80e2d2ebbaf65d600c8fa78d71ed752a289bf030409042bb47327ec43450","tick":850}
+{"ev":"step","n":10,"tick":850}
+{"ev":"say","key":"dlg.dolly.trousers","lines":["Of course she does."],"rect":[103,118,114,9],"tick":1011,"ticks":45,"who":"dolly"}
+{"ev":"var.set","new":true,"old":false,"tick":1056,"var":"knows_dog"}
+{"award":"learned_dog","ev":"score","points":5,"tick":1056,"total":10}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":1056}
+{"ev":"say","key":"dlg.lady.again","lines":["Yes, darling? Make it","interesting."],"rect":[167,93,126,18],"tick":1056,"ticks":68,"who":"lady"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"flatter","key":"dlg.lady.opt.flatter"},{"id":"insult","key":"dlg.lady.opt.insult"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":1124}
+{"ev":"state.hash","hash":"02283cfb3e3ebebe76445c95fe2cc82ade5219def1da5776d4d0f78c9a1d6aef","tick":1125}
+{"ev":"step","n":11,"tick":1125}
+{"ev":"input","index":0,"kind":"chooseOption","tick":1125}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":0,"node":"menu","option":"flatter","tick":1125}
+{"ev":"say","key":"dlg.lady.flattered","lines":["Radiant! Take this, you","silver-tongued scoundrel. It","opens the cellar. Don't ask","what's in it."],"rect":[146,75,168,36],"tick":1125,"ticks":188,"who":"lady"}
+{"ev":"state.hash","hash":"3ecb38b99dee058c27f7faa58b50c1bb1c6688d977b178a0dfa3535e69d97642","tick":1126}
+{"ev":"step","n":12,"tick":1126}
+{"ev":"var.set","new":true,"old":false,"tick":1313,"var":"lady_charmed"}
+{"ev":"inv.add","item":"cellar_key","tick":1313}
+{"award":"got_key","ev":"score","points":5,"tick":1313,"total":15}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":1313}
+{"ev":"say","key":"dlg.lady.again","lines":["Yes, darling? Make it","interesting."],"rect":[167,93,126,18],"tick":1313,"ticks":68,"who":"lady"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":1381}
+{"ev":"state.hash","hash":"fb03baad3b4eeb9db94bb90822a9c822232f143e04c1c5fdf7ff9243e3443ba7","tick":1382}
+{"ev":"step","n":13,"tick":1382}
+{"ev":"input","index":0,"kind":"chooseOption","tick":1382}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":0,"node":"menu","option":"leave","tick":1382}
+{"ev":"say","key":"dlg.dolly.leave","lines":["That will be all, madam. I shall","resume my dusting."],"rect":[64,109,192,18],"tick":1382,"ticks":102,"who":"dolly"}
+{"ev":"state.hash","hash":"8135697215ffef7e1a987d32d80ccea85e94c0dfd88b5706408d7943b7ef3c18","tick":1383}
+{"ev":"step","n":14,"tick":1383}
+{"dialogue":"lady_chat","ev":"dialogue.end","tick":1484}
+{"ev":"state.hash","hash":"8135697215ffef7e1a987d32d80ccea85e94c0dfd88b5706408d7943b7ef3c18","tick":1485}
+{"ev":"step","n":15,"tick":1485}
+{"ev":"input","kind":"interact","target":"exit:hall/cellar_door","tick":1485,"verb":"use","with":"item:cellar_key"}
+{"ev":"interaction","target":"exit:hall/cellar_door","tick":1485,"verb":"use","via":"rule:unlock_cellar","with":"item:cellar_key"}
+{"ev":"rule.fired","rule":"unlock_cellar","scope":"room","tick":1485}
+{"ev":"var.set","new":true,"old":false,"tick":1485,"var":"cellar_unlocked"}
+{"ev":"narrate","key":"hall.unlock","lines":["The key turns with a click that","sounds suspiciously like a","chuckle."],"rect":[67,28,186,27],"tick":1485,"ticks":134,"who":"narrator"}
+{"ev":"state.hash","hash":"a33891d08ad2abc8e09f3fa30260ddae72791272ac9563232e5898e1361d62d5","tick":1486}
+{"ev":"step","n":16,"tick":1486}
+{"ev":"state.hash","hash":"a33891d08ad2abc8e09f3fa30260ddae72791272ac9563232e5898e1361d62d5","tick":1620}
+{"ev":"step","n":17,"tick":1620}
+{"ev":"input","kind":"interact","target":"exit:hall/cellar_door","tick":1620,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:hall/cellar_door","tick":1620,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"hall","tick":1620}
+{"ev":"room.enter","firstEnter":true,"marker":"from_hall","room":"cellar","tick":1620}
+{"ev":"checkpoint","hash":"187dde2d864973f6bc70f87a2a13777812420ff79943d14612b20fc146861696","slot":0,"tick":1620}
+{"ev":"state.hash","hash":"187dde2d864973f6bc70f87a2a13777812420ff79943d14612b20fc146861696","tick":1621}
+{"ev":"step","n":18,"tick":1621}
+{"ev":"state.hash","hash":"187dde2d864973f6bc70f87a2a13777812420ff79943d14612b20fc146861696","tick":1621}
+{"ev":"step","n":19,"tick":1621}
+{"ev":"input","kind":"interact","target":"hotspot:cellar/brandy_bottle","tick":1621,"verb":"take","with":""}
+{"ev":"interaction","target":"hotspot:cellar/brandy_bottle","tick":1621,"verb":"take","via":"rule:take_brandy"}
+{"ev":"rule.fired","rule":"take_brandy","scope":"room","tick":1621}
+{"ev":"inv.add","item":"brandy","tick":1621}
+{"ev":"hotspot.enabled","target":"hotspot:cellar/brandy_bottle","tick":1621,"value":false}
+{"ev":"narrate","key":"cellar.brandy","lines":["You liberate the brandy. For","medicinal purposes, naturally."],"rect":[70,28,180,18],"tick":1621,"ticks":118,"who":"narrator"}
+{"ev":"state.hash","hash":"288c7016ce6cae01d518152423899a3e7a327a043637c487dfa12364f9bb8dde","tick":1622}
+{"ev":"step","n":20,"tick":1622}
+{"award":"got_brandy","ev":"score","points":5,"tick":1739,"total":20}
+{"ev":"state.hash","hash":"84390720782f856339cf48540c5d812695a81edcfe21128ff762522a496b7028","tick":1740}
+{"ev":"step","n":21,"tick":1740}
+{"ev":"input","kind":"interact","target":"exit:cellar/stairs","tick":1740,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:cellar/stairs","tick":1740,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"cellar","tick":1740}
+{"ev":"room.enter","firstEnter":false,"marker":"from_cellar","room":"hall","tick":1740}
+{"ev":"checkpoint","hash":"19fb5e8bb6899c3795e922bdd44b066a7c66281acecacb24ef9b7e443960f9c3","slot":0,"tick":1740}
+{"ev":"state.hash","hash":"19fb5e8bb6899c3795e922bdd44b066a7c66281acecacb24ef9b7e443960f9c3","tick":1741}
+{"ev":"step","n":22,"tick":1741}
+{"ev":"state.hash","hash":"19fb5e8bb6899c3795e922bdd44b066a7c66281acecacb24ef9b7e443960f9c3","tick":1741}
+{"ev":"step","n":23,"tick":1741}
+{"button":"left","ev":"input","kind":"pointer","tick":1741,"x":305,"y":97}
+{"arriveTick":1788,"blocked":false,"ev":"walk","path":[[220,128],[292,140]],"tick":1741,"who":"dolly"}
+{"ev":"state.hash","hash":"e73c11994923d991010dda8fd881889c81f108ab2b9545322668bd56895a0092","tick":1742}
+{"ev":"step","n":24,"tick":1742}
+{"ev":"interaction","target":"exit:hall/kitchen_door","tick":1789,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"hall","tick":1789}
+{"ev":"room.enter","firstEnter":true,"marker":"from_hall","room":"kitchen","tick":1789}
+{"ev":"checkpoint","hash":"1c57fc6ba0afc79604c3cb192192711dacdbbf44cbaedb4c7944b6576e515aff","slot":0,"tick":1789}
+{"ev":"state.hash","hash":"1c57fc6ba0afc79604c3cb192192711dacdbbf44cbaedb4c7944b6576e515aff","tick":1790}
+{"ev":"step","n":25,"tick":1790}
+{"ev":"state.hash","hash":"1c57fc6ba0afc79604c3cb192192711dacdbbf44cbaedb4c7944b6576e515aff","tick":1790}
+{"ev":"step","n":26,"tick":1790}
+{"ev":"input","kind":"selectVerb","tick":1790,"verb":"take"}
+{"ev":"ui","inventory":false,"item":"","tick":1790,"verb":"take"}
+{"ev":"state.hash","hash":"1c57fc6ba0afc79604c3cb192192711dacdbbf44cbaedb4c7944b6576e515aff","tick":1791}
+{"ev":"step","n":27,"tick":1791}
+{"button":"left","ev":"input","kind":"pointer","tick":1791,"x":179,"y":73}
+{"ev":"ui","inventory":false,"item":"","tick":1791,"verb":"take"}
+{"ev":"interaction","target":"room:kitchen","tick":1791,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.1","lines":["It isn't yours to take. Yet."],"rect":[76,28,168,9],"tick":1791,"ticks":56,"who":"narrator"}
+{"ev":"state.hash","hash":"aea7888e19fc94862f5d4fab05452d4e18a196a9cfc5ce309b16b24905843d3f","tick":1792}
+{"ev":"step","n":28,"tick":1792}
+{"ev":"state.hash","hash":"aea7888e19fc94862f5d4fab05452d4e18a196a9cfc5ce309b16b24905843d3f","tick":1848}
+{"ev":"step","n":29,"tick":1848}
+{"ev":"input.ignored","kind":"chooseOption","reason":"busy","tick":1848}
+{"ev":"state.hash","hash":"aea7888e19fc94862f5d4fab05452d4e18a196a9cfc5ce309b16b24905843d3f","tick":1849}
+{"ev":"step","n":30,"tick":1849}
+{"ev":"state.hash","hash":"aea7888e19fc94862f5d4fab05452d4e18a196a9cfc5ce309b16b24905843d3f","tick":1849}
+{"ev":"step","n":31,"tick":1849}
+{"ev":"input","kind":"type","text":"take the note on stove","tick":1849}
+{"ev":"parse.error","key":"builtin.parse.cant","text":"take the note on stove","tick":1849}
+{"ev":"narrate","key":"builtin.parse.cant","lines":["That doesn't make sense."],"rect":[88,28,144,9],"tick":1849,"ticks":48,"who":"narrator"}
+{"ev":"state.hash","hash":"aea7888e19fc94862f5d4fab05452d4e18a196a9cfc5ce309b16b24905843d3f","tick":1850}
+{"ev":"step","n":32,"tick":1850}
+{"ev":"input.ignored","kind":"interact","reason":"busy","tick":1850}
+{"ev":"state.hash","hash":"aea7888e19fc94862f5d4fab05452d4e18a196a9cfc5ce309b16b24905843d3f","tick":1851}
+{"ev":"step","n":33,"tick":1851}
+{"ev":"state.hash","hash":"aea7888e19fc94862f5d4fab05452d4e18a196a9cfc5ce309b16b24905843d3f","tick":1898}
+{"ev":"step","n":34,"tick":1898}
+{"ev":"input","kind":"interact","target":"exit:kitchen/garden_door","tick":1898,"verb":"take","with":""}
+{"ev":"interaction","target":"exit:kitchen/garden_door","tick":1898,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.2","lines":["Your hands decline the","invitation."],"rect":[94,28,132,18],"tick":1898,"ticks":68,"who":"narrator"}
+{"ev":"state.hash","hash":"7b62ff3b59fdbc31a47bd418896267fc29daf1faf445befbdd9098a0a7aff46a","tick":1899}
+{"ev":"step","n":35,"tick":1899}
+{"ev":"state.hash","hash":"7b62ff3b59fdbc31a47bd418896267fc29daf1faf445befbdd9098a0a7aff46a","tick":1967}
+{"ev":"step","n":36,"tick":1967}
+{"ev":"state.hash","hash":"7b62ff3b59fdbc31a47bd418896267fc29daf1faf445befbdd9098a0a7aff46a","tick":1967}
+{"ev":"step","n":37,"tick":1967}
+{"ev":"state.hash","hash":"7b62ff3b59fdbc31a47bd418896267fc29daf1faf445befbdd9098a0a7aff46a","tick":1967}
+{"ev":"step","n":38,"tick":1967}
+{"ev":"input","kind":"interact","target":"exit:kitchen/garden_door","tick":1967,"verb":"take","with":"item:cellar_key"}
+{"ev":"interaction","target":"exit:kitchen/garden_door","tick":1967,"verb":"take","via":"fallback:game|use_with","with":"item:cellar_key"}
+{"ev":"narrate","key":"fb.usewith.1","lines":["You try it. Neither of them","enjoys it."],"rect":[79,28,162,18],"tick":1967,"ticks":76,"who":"narrator"}
+{"ev":"state.hash","hash":"a8176643a344a8fc0f19295620b9b44b2f85db2e2f43f1796b3a92551c61e636","tick":1968}
+{"ev":"step","n":39,"tick":1968}
+{"ev":"state.hash","hash":"a8176643a344a8fc0f19295620b9b44b2f85db2e2f43f1796b3a92551c61e636","tick":2044}
+{"ev":"step","n":40,"tick":2044}
+{"ev":"input.ignored","kind":"restore","reason":"busy","tick":2044}
+{"ev":"state.hash","hash":"a8176643a344a8fc0f19295620b9b44b2f85db2e2f43f1796b3a92551c61e636","tick":2045}
+{"ev":"step","n":41,"tick":2045}
+{"ev":"state.hash","hash":"a8176643a344a8fc0f19295620b9b44b2f85db2e2f43f1796b3a92551c61e636","tick":2045}
+{"ev":"step","n":42,"tick":2045}
+{"button":"left","ev":"input","kind":"pointer","tick":2045,"x":223,"y":83}
+{"arriveTick":2162,"blocked":false,"ev":"walk","path":[[36,150],[220,125]],"tick":2045,"who":"dolly"}
+{"ev":"state.hash","hash":"7977afa52fd404952d871569896680fb5af7036d271c93d558f2090733756d38","tick":2046}
+{"ev":"step","n":43,"tick":2046}
+{"ev":"interaction","target":"hotspot:kitchen/sausages","tick":2163,"verb":"take","via":"rule:take_sausage_denied"}
+{"ev":"rule.fired","rule":"take_sausage_denied","scope":"room","tick":2163}
+{"ev":"say","key":"kitchen.cook.slap","lines":["Hands off, Fenwick! Those are for","the guests. Mostly."],"rect":[21,97,198,18],"tick":2163,"ticks":106,"who":"cook"}
+{"ev":"state.hash","hash":"5c6a4bbed9d20cb751d2bc9c4f9c6d3d05367666a20b7a4f838578d14e2a86f4","tick":2270}
+{"ev":"step","n":44,"tick":2270}
+{"button":"left","ev":"input","kind":"pointer","tick":2270,"x":239,"y":159}
+{"ev":"ui","inventory":false,"item":"","tick":2270,"verb":"take"}
+{"ev":"interaction","target":"room:kitchen","tick":2270,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.1","lines":["It isn't yours to take. Yet."],"rect":[76,28,168,9],"tick":2270,"ticks":56,"who":"narrator"}
+{"ev":"state.hash","hash":"0cb449ba86bc61cb6601917f52cee1889d9836c651f914dc17c0534c3c99a37f","tick":2271}
+{"ev":"step","n":45,"tick":2271}
+{"ev":"state.hash","hash":"0cb449ba86bc61cb6601917f52cee1889d9836c651f914dc17c0534c3c99a37f","tick":2327}
+{"ev":"step","n":46,"tick":2327}
+{"button":"left","ev":"input","kind":"pointer","tick":2327,"x":89,"y":77}
+{"arriveTick":2420,"blocked":false,"ev":"walk","path":[[220,125],[85,125]],"tick":2327,"who":"dolly"}
+{"ev":"state.hash","hash":"4d8f12c3e62c95b455011ae4f5b61047dd341c45307828ac072ac412da0d504a","tick":2328}
+{"ev":"step","n":47,"tick":2328}
+{"ev":"input.ignored","kind":"interact","reason":"busy","tick":2328}
+{"ev":"state.hash","hash":"5df0eaf442058f3e84a1fe056fee7154c32d2bafcd5135cca5e2ad53dd279f16","tick":2329}
+{"ev":"step","n":48,"tick":2329}
+{"ev":"interaction","target":"hotspot:kitchen/stove","tick":2421,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.2","lines":["Your hands decline the","invitation."],"rect":[94,28,132,18],"tick":2421,"ticks":68,"who":"narrator"}
+{"ev":"state.hash","hash":"408e5e05068d7a556b4de260d498a6bf892490e6141ca892e43acfa7ae19b051","tick":2490}
+{"ev":"step","n":49,"tick":2490}
+{"ev":"input.ignored","kind":"skip","reason":"busy","tick":2490}
+{"ev":"state.hash","hash":"408e5e05068d7a556b4de260d498a6bf892490e6141ca892e43acfa7ae19b051","tick":2491}
+{"ev":"step","n":50,"tick":2491}
+{"ev":"state.hash","hash":"408e5e05068d7a556b4de260d498a6bf892490e6141ca892e43acfa7ae19b051","tick":2491}
+{"ev":"step","n":51,"tick":2491}
+{"ev":"state.hash","hash":"408e5e05068d7a556b4de260d498a6bf892490e6141ca892e43acfa7ae19b051","tick":2491}
+{"ev":"step","n":52,"tick":2491}
+{"ev":"state.hash","hash":"408e5e05068d7a556b4de260d498a6bf892490e6141ca892e43acfa7ae19b051","tick":2491}
+{"ev":"step","n":53,"tick":2491}
+{"button":"left","ev":"input","kind":"pointer","tick":2491,"x":12,"y":96}
+{"arriveTick":2529,"blocked":false,"ev":"walk","path":[[85,125],[28,140]],"tick":2491,"who":"dolly"}
+{"ev":"state.hash","hash":"29487abc523237f1eade3935c5baf65f84eb92b9f2f887b7ce30d70ce6c236f9","tick":2492}
+{"ev":"step","n":54,"tick":2492}
+{"ev":"interaction","target":"exit:kitchen/hall_door","tick":2530,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.1","lines":["It isn't yours to take. Yet."],"rect":[76,28,168,9],"tick":2530,"ticks":56,"who":"narrator"}
+{"ev":"state.hash","hash":"dd895b1bfd05667b8da3cb140f6ea5370fdc51a77b6218e43deecb6babc60aaa","tick":2587}
+{"ev":"step","n":55,"tick":2587}
+{"button":"left","ev":"input","kind":"pointer","tick":2587,"x":343,"y":135}
+{"ev":"ui","inventory":false,"item":"","tick":2587,"verb":"take"}
+{"ev":"interaction","target":"room:kitchen","tick":2587,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.2","lines":["Your hands decline the","invitation."],"rect":[94,28,132,18],"tick":2587,"ticks":68,"who":"narrator"}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2588}
+{"ev":"step","n":56,"tick":2588}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2656}
+{"ev":"step","n":57,"tick":2656}
+{"ev":"input","kind":"interact","target":"hotspot:garden/trousers","tick":2656,"verb":"look","with":""}
+{"ev":"interaction","target":"hotspot:garden/trousers","tick":2656,"verb":"look","via":"response"}
+{"ev":"narrate","key":"hotspot.trousers.look","lines":["A pair of tweed trousers, pinned","beneath a dog's rear."],"rect":[64,28,192,18],"tick":2656,"ticks":108,"who":"narrator"}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2657}
+{"ev":"step","n":58,"tick":2657}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2765}
+{"ev":"step","n":59,"tick":2765}
+{"ev":"input","kind":"interact","target":"hotspot:cellar/brandy_bottle","tick":2765,"verb":"talk","with":""}
+{"ev":"input.ignored","kind":"interact","reason":"absent","tick":2765}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2766}
+{"ev":"step","n":60,"tick":2766}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2766}
+{"ev":"step","n":61,"tick":2766}
+{"ev":"input","item":"sausage","kind":"selectItem","tick":2766}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2767}
+{"ev":"step","n":62,"tick":2767}
+{"ev":"input","kind":"selectVerb","tick":2767,"verb":"talk"}
+{"ev":"ui","inventory":false,"item":"","tick":2767,"verb":"talk"}
+{"ev":"state.hash","hash":"ebab94f4a205dea89001e42991afe2c932cc31b439ecb2d17a004762bdec83d0","tick":2768}
+{"ev":"step","n":63,"tick":2768}
+{"button":"left","ev":"input","kind":"pointer","tick":2768,"x":14,"y":102}
+{"arriveTick":2768,"blocked":false,"ev":"walk","path":[[28,140]],"tick":2768,"who":"dolly"}
+{"ev":"interaction","target":"exit:kitchen/hall_door","tick":2768,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.1","lines":["It has nothing to say. Unlike","most of the guests."],"rect":[73,28,174,18],"tick":2768,"ticks":98,"who":"narrator"}
+{"ev":"state.hash","hash":"a72c20604ccfcde55f6fa9542d8689e6a3d545572879782e2e7a71930f5ed057","tick":2769}
+{"ev":"step","n":64,"tick":2769}
+{"ev":"state.hash","hash":"a72c20604ccfcde55f6fa9542d8689e6a3d545572879782e2e7a71930f5ed057","tick":2867}
+{"ev":"step","n":65,"tick":2867}
+{"ev":"state.hash","hash":"a72c20604ccfcde55f6fa9542d8689e6a3d545572879782e2e7a71930f5ed057","tick":2867}
+{"ev":"step","n":66,"tick":2867}
+{"button":"left","ev":"input","kind":"pointer","tick":2867,"x":90,"y":72}
+{"arriveTick":2905,"blocked":false,"ev":"walk","path":[[28,140],[85,125]],"tick":2867,"who":"dolly"}
+{"ev":"state.hash","hash":"e910488da99c9bc9116de6fd0c349649103d4302aad72a59025c6ce83434f847","tick":2868}
+{"ev":"step","n":67,"tick":2868}
+{"ev":"input.ignored","kind":"pointer","reason":"busy","tick":2868}
+{"ev":"state.hash","hash":"ad9a812a148ab309bc7b8f23913b8deba676dfd6eb7cd87987433b84acbb743b","tick":2869}
+{"ev":"step","n":68,"tick":2869}
+{"ev":"interaction","target":"hotspot:kitchen/stove","tick":2906,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.2","lines":["You chat. The silence wins."],"rect":[79,28,162,9],"tick":2906,"ticks":54,"who":"narrator"}
+{"ev":"state.hash","hash":"ca6868c9989592598228520e962264167b82132f0097f66731fcf99501871f89","tick":2961}
+{"ev":"step","n":69,"tick":2961}
+{"button":"left","ev":"input","kind":"pointer","tick":2961,"x":130,"y":72}
+{"ev":"ui","inventory":false,"item":"","tick":2961,"verb":"talk"}
+{"ev":"interaction","target":"room:kitchen","tick":2961,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.1","lines":["It has nothing to say. Unlike","most of the guests."],"rect":[73,28,174,18],"tick":2961,"ticks":98,"who":"narrator"}
+{"ev":"state.hash","hash":"8a7081811f2a81b922621f0f3e54eae8d9ed158934d6950b6f0166e0a24120a6","tick":2962}
+{"ev":"step","n":70,"tick":2962}
+{"ev":"input.ignored","kind":"interact","reason":"busy","tick":2962}
+{"ev":"state.hash","hash":"8a7081811f2a81b922621f0f3e54eae8d9ed158934d6950b6f0166e0a24120a6","tick":2963}
+{"ev":"step","n":71,"tick":2963}
+{"ev":"input.ignored","kind":"pointer","reason":"busy","tick":2963}
+{"ev":"state.hash","hash":"8a7081811f2a81b922621f0f3e54eae8d9ed158934d6950b6f0166e0a24120a6","tick":2964}
+{"ev":"step","n":72,"tick":2964}
+{"ev":"state.hash","hash":"8a7081811f2a81b922621f0f3e54eae8d9ed158934d6950b6f0166e0a24120a6","tick":3060}
+{"ev":"step","n":73,"tick":3060}
+{"ev":"input","kind":"interact","target":"exit:hall/cellar_door","tick":3060,"verb":"talk","with":""}
+{"ev":"interaction","target":"exit:hall/cellar_door","tick":3060,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.2","lines":["You chat. The silence wins."],"rect":[79,28,162,9],"tick":3060,"ticks":54,"who":"narrator"}
+{"ev":"state.hash","hash":"a7997bc6660203951f119d891d28be3c78aff24ba797231beb02a06874f35247","tick":3061}
+{"ev":"step","n":74,"tick":3061}
+{"ev":"state.hash","hash":"a7997bc6660203951f119d891d28be3c78aff24ba797231beb02a06874f35247","tick":3115}
+{"ev":"step","n":75,"tick":3115}
+{"button":"left","ev":"input","kind":"pointer","tick":3115,"x":241,"y":156}
+{"ev":"ui","inventory":false,"item":"","tick":3115,"verb":"talk"}
+{"ev":"interaction","target":"room:kitchen","tick":3115,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.1","lines":["It has nothing to say. Unlike","most of the guests."],"rect":[73,28,174,18],"tick":3115,"ticks":98,"who":"narrator"}
+{"ev":"state.hash","hash":"7c1426c44eebd4c2df90d6010b2d3d117fe7fb9e06b8346be0b683690a1c5c30","tick":3116}
+{"ev":"step","n":76,"tick":3116}
+{"ev":"input.ignored","kind":"restore","reason":"busy","tick":3116}
+{"ev":"state.hash","hash":"7c1426c44eebd4c2df90d6010b2d3d117fe7fb9e06b8346be0b683690a1c5c30","tick":3117}
+{"ev":"step","n":77,"tick":3117}
+{"ev":"state.hash","hash":"7c1426c44eebd4c2df90d6010b2d3d117fe7fb9e06b8346be0b683690a1c5c30","tick":3214}
+{"ev":"step","n":78,"tick":3214}
+{"button":"left","ev":"input","kind":"pointer","tick":3214,"x":247,"y":40}
+{"ev":"ui","inventory":false,"item":"","tick":3214,"verb":"talk"}
+{"ev":"interaction","target":"room:kitchen","tick":3214,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.2","lines":["You chat. The silence wins."],"rect":[79,28,162,9],"tick":3214,"ticks":54,"who":"narrator"}
+{"ev":"state.hash","hash":"2491ee8efa8c1754cb3e7e82c902931d443c1f4c9cc77c6a8f827644b19f895e","tick":3215}
+{"ev":"step","n":79,"tick":3215}
+{"ev":"state.hash","hash":"2491ee8efa8c1754cb3e7e82c902931d443c1f4c9cc77c6a8f827644b19f895e","tick":3269}
+{"ev":"step","n":80,"tick":3269}
+{"button":"left","ev":"input","kind":"pointer","tick":3269,"x":344,"y":132}
+{"ev":"ui","inventory":false,"item":"","tick":3269,"verb":"talk"}
+{"ev":"interaction","target":"room:kitchen","tick":3269,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.1","lines":["It has nothing to say. Unlike","most of the guests."],"rect":[73,28,174,18],"tick":3269,"ticks":98,"who":"narrator"}
+{"ev":"state.hash","hash":"5f6128c8f016e00ac036a81e572d31ae4115674ec6ba910e2fa5ea2e64203eaf","tick":3270}
+{"ev":"step","n":81,"tick":3270}
+{"ev":"state.hash","hash":"5f6128c8f016e00ac036a81e572d31ae4115674ec6ba910e2fa5ea2e64203eaf","tick":3368}
+{"ev":"step","n":82,"tick":3368}
+{"ev":"input","item":"duster","kind":"selectItem","tick":3368}
+{"ev":"ui","inventory":false,"item":"duster","tick":3368,"verb":"use"}
+{"ev":"state.hash","hash":"5f6128c8f016e00ac036a81e572d31ae4115674ec6ba910e2fa5ea2e64203eaf","tick":3369}
+{"ev":"step","n":83,"tick":3369}
+{"ev":"state.hash","hash":"5f6128c8f016e00ac036a81e572d31ae4115674ec6ba910e2fa5ea2e64203eaf","tick":3369}
+{"ev":"step","n":84,"tick":3369}
+{"ev":"input","kind":"type","text":"take the cook on brandy","tick":3369}
+{"ev":"parse.error","key":"builtin.parse.none","text":"take the cook on brandy","tick":3369}
+{"ev":"narrate","key":"builtin.parse.none","lines":["You don't see any \"cook\" here."],"rect":[70,28,180,9],"tick":3369,"ticks":60,"who":"narrator"}
+{"ev":"state.hash","hash":"5f6128c8f016e00ac036a81e572d31ae4115674ec6ba910e2fa5ea2e64203eaf","tick":3370}
+{"ev":"step","n":85,"tick":3370}
+{"ev":"state.hash","hash":"5f6128c8f016e00ac036a81e572d31ae4115674ec6ba910e2fa5ea2e64203eaf","tick":3430}
+{"ev":"step","n":86,"tick":3430}
+{"button":"left","ev":"input","kind":"pointer","tick":3430,"x":217,"y":72}
+{"ev":"ui","inventory":false,"item":"","tick":3430,"verb":"use"}
+{"arriveTick":3523,"blocked":false,"ev":"walk","path":[[85,125],[220,125]],"tick":3430,"who":"dolly"}
+{"ev":"state.hash","hash":"ea2189bf27ded28aecae0c73c62c0877ef8e2962940f54cfdcd12f2f4d49705c","tick":3431}
+{"ev":"step","n":87,"tick":3431}
+{"ev":"input.ignored","kind":"pointer","reason":"busy","tick":3431}
+{"ev":"state.hash","hash":"7ea637b6bd5e69d6c404c47348826ffcea34c103b38b76dceab59631e8d7913b","tick":3432}
+{"ev":"step","n":88,"tick":3432}
+{"ev":"interaction","target":"hotspot:kitchen/sausages","tick":3524,"verb":"use","via":"fallback:game|use_with","with":"item:duster"}
+{"ev":"narrate","key":"fb.usewith.2","lines":["Not even the most daring butler","would try that."],"rect":[67,28,186,18],"tick":3524,"ticks":94,"who":"narrator"}
+{"ev":"state.hash","hash":"d709d27db4525819aafff04a8501964ac465799d39358b834a6ffe2a54b503fa","tick":3619}
+{"ev":"step","n":89,"tick":3619}
+{"ev":"input","kind":"selectVerb","tick":3619,"verb":"take"}
+{"ev":"ui","inventory":false,"item":"","tick":3619,"verb":"take"}
+{"ev":"state.hash","hash":"d709d27db4525819aafff04a8501964ac465799d39358b834a6ffe2a54b503fa","tick":3620}
+{"ev":"step","n":90,"tick":3620}
+{"ev":"state.hash","hash":"d709d27db4525819aafff04a8501964ac465799d39358b834a6ffe2a54b503fa","tick":3620}
+{"ev":"step","n":91,"tick":3620}
+{"ev":"input","kind":"interact","target":"exit:garden/kitchen_door","tick":3620,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:garden/kitchen_door","tick":3620,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"kitchen","tick":3620}
+{"ev":"room.enter","firstEnter":false,"marker":"from_garden","room":"kitchen","tick":3620}
+{"ev":"checkpoint","hash":"82b30a6ff770d76a8f471a570182e39bb57e8a134746bd30e820b139bb548dcf","slot":0,"tick":3620}
+{"ev":"state.hash","hash":"82b30a6ff770d76a8f471a570182e39bb57e8a134746bd30e820b139bb548dcf","tick":3621}
+{"ev":"step","n":92,"tick":3621}
+{"ev":"state.hash","hash":"82b30a6ff770d76a8f471a570182e39bb57e8a134746bd30e820b139bb548dcf","tick":3621}
+{"ev":"step","n":93,"tick":3621}
+{"ev":"input","kind":"selectVerb","tick":3621,"verb":"talk"}
+{"ev":"ui","inventory":false,"item":"","tick":3621,"verb":"talk"}
+{"ev":"state.hash","hash":"82b30a6ff770d76a8f471a570182e39bb57e8a134746bd30e820b139bb548dcf","tick":3622}
+{"ev":"step","n":94,"tick":3622}
+{"ev":"state.hash","hash":"82b30a6ff770d76a8f471a570182e39bb57e8a134746bd30e820b139bb548dcf","tick":3622}
+{"ev":"step","n":95,"tick":3622}
+{"button":"left","ev":"input","kind":"pointer","tick":3622,"x":157,"y":73}
+{"ev":"ui","inventory":false,"item":"","tick":3622,"verb":"talk"}
+{"ev":"interaction","target":"room:kitchen","tick":3622,"verb":"talk","via":"fallback:game|talk"}
+{"ev":"narrate","key":"fb.talk.2","lines":["You chat. The silence wins."],"rect":[79,28,162,9],"tick":3622,"ticks":54,"who":"narrator"}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3623}
+{"ev":"step","n":96,"tick":3623}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3677}
+{"ev":"step","n":97,"tick":3677}
+{"ev":"input.ignored","kind":"restore","reason":"busy","tick":3677}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3678}
+{"ev":"step","n":98,"tick":3678}
+{"ev":"input","kind":"type","text":"open sausages on the room","tick":3678}
+{"ev":"parse.error","key":"builtin.parse.unknown_verb","text":"open sausages on the room","tick":3678}
+{"ev":"narrate","key":"builtin.parse.unknown_verb","lines":["I don't know how to \"open\"."],"rect":[79,28,162,9],"tick":3678,"ticks":54,"who":"narrator"}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3679}
+{"ev":"step","n":99,"tick":3679}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3733}
+{"ev":"step","n":100,"tick":3733}
+{"ev":"input","kind":"type","text":"look at trousers","tick":3733}
+{"ev":"parse.error","key":"builtin.parse.none","text":"look at trousers","tick":3733}
+{"ev":"narrate","key":"builtin.parse.none","lines":["You don't see any \"trousers\"","here."],"rect":[76,28,168,18],"tick":3733,"ticks":68,"who":"narrator"}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3734}
+{"ev":"step","n":101,"tick":3734}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3802}
+{"ev":"step","n":102,"tick":3802}
+{"ev":"input","item":"trousers","kind":"selectItem","tick":3802}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3803}
+{"ev":"step","n":103,"tick":3803}
+{"ev":"state.hash","hash":"8e0fda8f4e63904f51b93d87b68e7f25c32460e3f68efe6ed8e935272c134915","tick":3803}
+{"ev":"step","n":104,"tick":3803}
+{"ev":"input","kind":"interact","target":"exit:hall/cellar_door","tick":3803,"verb":"take","with":""}
+{"ev":"interaction","target":"exit:hall/cellar_door","tick":3803,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.1","lines":["It isn't yours to take. Yet."],"rect":[76,28,168,9],"tick":3803,"ticks":56,"who":"narrator"}
+{"ev":"state.hash","hash":"87b8b6aad696ca3754ee6edd117cb08c55f1a13dcf222f5bb4a0cbb81f630e37","tick":3804}
+{"ev":"step","n":105,"tick":3804}
+{"ev":"state.hash","hash":"87b8b6aad696ca3754ee6edd117cb08c55f1a13dcf222f5bb4a0cbb81f630e37","tick":3860}
+{"ev":"step","n":106,"tick":3860}
+{"ev":"input","item":"note","kind":"selectItem","tick":3860}
+{"ev":"ui","inventory":false,"item":"note","tick":3860,"verb":"use"}
+{"ev":"state.hash","hash":"87b8b6aad696ca3754ee6edd117cb08c55f1a13dcf222f5bb4a0cbb81f630e37","tick":3861}
+{"ev":"step","n":107,"tick":3861}
+{"button":"left","ev":"input","kind":"pointer","tick":3861,"x":92,"y":76}
+{"ev":"ui","inventory":false,"item":"","tick":3861,"verb":"use"}
+{"arriveTick":3988,"blocked":false,"ev":"walk","path":[[284,150],[85,125]],"tick":3861,"who":"dolly"}
+{"ev":"state.hash","hash":"940c5bf69ee4488ca63df85df4b38f1517e7ca34a858790a689554f2050fa983","tick":3862}
+{"ev":"step","n":108,"tick":3862}
+{"ev":"input.ignored","kind":"interact","reason":"busy","tick":3862}
+{"ev":"state.hash","hash":"666cfc419d7e8ca89e80f8bed5f4c292c7e90da7b21b755021997ea6131320e8","tick":3863}
+{"ev":"step","n":109,"tick":3863}
+{"ev":"interaction","target":"hotspot:kitchen/stove","tick":3989,"verb":"use","via":"fallback:game|use_with","with":"item:note"}
+{"ev":"narrate","key":"fb.usewith.1","lines":["You try it. Neither of them","enjoys it."],"rect":[79,28,162,18],"tick":3989,"ticks":76,"who":"narrator"}
+{"ev":"state.hash","hash":"82f3bf24d8fb436993a7cb1112908eac8ca82a2bde605297610bd517f9093f1f","tick":4066}
+{"ev":"step","n":110,"tick":4066}
+{"ev":"input.ignored","kind":"chooseOption","reason":"busy","tick":4066}
+{"ev":"state.hash","hash":"82f3bf24d8fb436993a7cb1112908eac8ca82a2bde605297610bd517f9093f1f","tick":4067}
+{"ev":"step","n":111,"tick":4067}
+{"ev":"state.hash","hash":"82f3bf24d8fb436993a7cb1112908eac8ca82a2bde605297610bd517f9093f1f","tick":4067}
+{"ev":"step","n":112,"tick":4067}
+{"ev":"input","kind":"type","text":"look at duster","tick":4067}
+{"ev":"parse","target":"item:duster","text":"look at duster","tick":4067,"verb":"look","with":""}
+{"ev":"interaction","target":"item:duster","tick":4067,"verb":"look","via":"response"}
+{"ev":"narrate","key":"item.duster.look","lines":["A feather duster. It has seen","more action than you have this","year."],"rect":[70,28,180,27],"tick":4067,"ticks":132,"who":"narrator"}
+{"ev":"state.hash","hash":"82f3bf24d8fb436993a7cb1112908eac8ca82a2bde605297610bd517f9093f1f","tick":4068}
+{"ev":"step","n":113,"tick":4068}
+{"ev":"state.hash","hash":"82f3bf24d8fb436993a7cb1112908eac8ca82a2bde605297610bd517f9093f1f","tick":4200}
+{"ev":"step","n":114,"tick":4200}
+{"ev":"input","kind":"type","text":"take brandy","tick":4200}
+{"ev":"parse","target":"item:brandy","text":"take brandy","tick":4200,"verb":"take","with":""}
+{"ev":"interaction","target":"item:brandy","tick":4200,"verb":"take","via":"fallback:game|take"}
+{"ev":"narrate","key":"fb.take.2","lines":["Your hands decline the","invitation."],"rect":[94,28,132,18],"tick":4200,"ticks":68,"who":"narrator"}
+{"ev":"state.hash","hash":"548852f5c5ad72c1e0aa57ebf430f6655f1e44a9014aecfbca2334bd7ffd2dac","tick":4201}
+{"ev":"step","n":115,"tick":4201}
+{"ev":"state.hash","hash":"548852f5c5ad72c1e0aa57ebf430f6655f1e44a9014aecfbca2334bd7ffd2dac","tick":4269}
+{"ev":"step","n":116,"tick":4269}
+{"ev":"input.ignored","kind":"restore","reason":"busy","tick":4269}
+{"ev":"state.hash","hash":"548852f5c5ad72c1e0aa57ebf430f6655f1e44a9014aecfbca2334bd7ffd2dac","tick":4270}
+{"ev":"step","n":117,"tick":4270}
+{"ev":"state.hash","hash":"548852f5c5ad72c1e0aa57ebf430f6655f1e44a9014aecfbca2334bd7ffd2dac","tick":4270}
+{"ev":"step","n":118,"tick":4270}
+{"button":"left","ev":"input","kind":"pointer","tick":4270,"x":15,"y":100}
+{"arriveTick":4308,"blocked":false,"ev":"walk","path":[[85,125],[28,140]],"tick":4270,"who":"dolly"}
+{"ev":"state.hash","hash":"7e27338467cc3176f30df4f2c28e76c5f02462adee18cc1af166b21c7913ec22","tick":4271}
+{"ev":"step","n":119,"tick":4271}
+{"ev":"input.ignored","kind":"interact","reason":"busy","tick":4271}
+{"ev":"state.hash","hash":"e4a24e1d96f722a889146323699828cc1ebb3be9906cdc44f2c05c61151038ce","tick":4272}
+{"ev":"step","n":120,"tick":4272}
+{"ev":"input.ignored","kind":"interact","reason":"busy","tick":4272}
+{"ev":"state.hash","hash":"1085de20405ddc73e451362ee740e6c359ca77943b0c7f98ab832eeb3df16d94","tick":4273}
+{"ev":"step","n":121,"tick":4273}
+{"ev":"input.ignored","kind":"pointer","reason":"busy","tick":4273}
+{"ev":"state.hash","hash":"67d84c0957ecc54c5978b2835983faf53f25f1cfeb6f856cbd1ae0ab57b386f3","tick":4274}
+{"ev":"step","n":122,"tick":4274}
+{"ev":"input.ignored","kind":"pointer","reason":"busy","tick":4274}
+{"ev":"state.hash","hash":"80ad04d5c1bb41fbe58fc2511ff4eeb664867ed76d9953db36ff24abedbbed7a","tick":4275}
+{"ev":"step","n":123,"tick":4275}
+{"ev":"interaction","target":"exit:kitchen/hall_door","tick":4309,"verb":"use","via":"fallback:game|use"}
+{"ev":"narrate","key":"fb.use.1","lines":["You fiddle with it. It remains","unimpressed."],"rect":[70,28,180,18],"tick":4309,"ticks":86,"who":"narrator"}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4396}
+{"ev":"step","n":124,"tick":4396}
+{"ev":"input","kind":"selectVerb","tick":4396,"verb":"look"}
+{"ev":"ui","inventory":false,"item":"","tick":4396,"verb":"look"}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4397}
+{"ev":"step","n":125,"tick":4397}
+{"ev":"input","kind":"type","text":"look trousers","tick":4397}
+{"ev":"parse.error","key":"builtin.parse.none","text":"look trousers","tick":4397}
+{"ev":"narrate","key":"builtin.parse.none","lines":["You don't see any \"trousers\"","here."],"rect":[76,28,168,18],"tick":4397,"ticks":68,"who":"narrator"}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4398}
+{"ev":"step","n":126,"tick":4398}
+{"ev":"input.ignored","kind":"selectVerb","reason":"busy","tick":4398}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4399}
+{"ev":"step","n":127,"tick":4399}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4466}
+{"ev":"step","n":128,"tick":4466}
+{"ev":"input","kind":"interact","target":"item:note","tick":4466,"verb":"look","with":"item:sausage"}
+{"ev":"input.ignored","kind":"interact","reason":"absent","tick":4466}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4467}
+{"ev":"step","n":129,"tick":4467}
+{"ev":"input","kind":"interact","target":"item:trousers","tick":4467,"verb":"take","with":""}
+{"ev":"input.ignored","kind":"interact","reason":"absent","tick":4467}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4468}
+{"ev":"step","n":130,"tick":4468}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4468}
+{"ev":"step","n":131,"tick":4468}
+{"ev":"input.ignored","kind":"restore","reason":"busy","tick":4468}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4469}
+{"ev":"step","n":132,"tick":4469}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4469}
+{"ev":"step","n":133,"tick":4469}
+{"ev":"state.hash","hash":"f26d274b6f6c2607e62a377590652050206d0c321730765cb8348d10ce4762e7","tick":4469}
+{"ev":"step","n":134,"tick":4469}
+{"button":"left","ev":"input","kind":"pointer","tick":4469,"x":47,"y":72}
+{"ev":"ui","inventory":false,"item":"","tick":4469,"verb":"look"}
+{"ev":"interaction","target":"room:kitchen","tick":4469,"verb":"look","via":"fallback:game|look"}
+{"ev":"narrate","key":"fb.look.1","lines":["Nothing remarkable. Thistlewick","Hall specialises in the","unremarkable."],"rect":[67,28,186,27],"tick":4469,"ticks":138,"who":"narrator"}
+{"ev":"state.hash","hash":"f727313913209a99478732819212627297b76a7afc068e18113565b0c147053f","tick":4470}
+{"ev":"step","n":135,"tick":4470}
+{"ev":"input.ignored","kind":"save","reason":"busy","tick":4470}
+{"ev":"state.hash","hash":"f727313913209a99478732819212627297b76a7afc068e18113565b0c147053f","tick":4471}
+{"ev":"step","n":136,"tick":4471}
+{"ev":"state.hash","hash":"f727313913209a99478732819212627297b76a7afc068e18113565b0c147053f","tick":4608}
+{"ev":"step","n":137,"tick":4608}
+{"ev":"input","item":"brandy","kind":"selectItem","tick":4608}
+{"ev":"ui","inventory":false,"item":"brandy","tick":4608,"verb":"use"}
+{"ev":"state.hash","hash":"f727313913209a99478732819212627297b76a7afc068e18113565b0c147053f","tick":4609}

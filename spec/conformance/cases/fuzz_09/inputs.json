@@ -1,0 +1,497 @@
+{
+ "formatVersion": "1.0.0",
+ "note": "see case.json",
+ "steps": [
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 89,
+    "y": 77,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "hotspot:kitchen/sausages",
+    "with": "item:sausage"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "pointer": {
+    "x": 134,
+    "y": 78,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 138,
+    "y": 68,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "restore": 2
+  },
+  {
+   "pointer": {
+    "x": 90,
+    "y": 72,
+    "button": "left"
+   }
+  },
+  {
+   "advance": 120
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 135,
+    "y": 78,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 310,
+    "y": 96,
+    "button": "left"
+   }
+  },
+  {
+   "selectItem": "sausage"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 43,
+    "y": 75,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "take",
+    "target": "item:brandy"
+   }
+  },
+  {
+   "save": 1
+  },
+  {
+   "advance": 2
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 87,
+    "y": 72,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "item:trousers"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "take the bookshelf"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "take the room"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 177,
+    "y": 77,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "char:dolly"
+   }
+  },
+  {
+   "pointer": {
+    "x": 132,
+    "y": 76,
+    "button": "left"
+   }
+  },
+  {
+   "advance": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 174,
+    "y": 78,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "pointer": {
+    "x": 88,
+    "y": 74,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "room:kitchen"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "hotspot:cellar/rack"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "talk to key"
+  },
+  {
+   "pointer": {
+    "x": 323,
+    "y": 123,
+    "button": "left"
+   }
+  },
+  {
+   "restore": 3
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 47,
+    "y": 74,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 225,
+    "y": 83,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "take",
+    "target": "item:duster",
+    "with": "item:cellar_key"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "hotspot:cellar/rack",
+    "with": "item:cellar_key"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 219,
+    "y": 80,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "talk",
+    "target": "hotspot:cellar/odd_bottle",
+    "with": "item:duster"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "look"
+  },
+  {
+   "pointer": {
+    "x": 326,
+    "y": 121,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 12,
+    "y": 146,
+    "button": "left"
+   }
+  },
+  {
+   "advance": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 161,
+    "y": 148,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 76,
+    "y": 105,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "hotspot:garden/duchess",
+    "with": "item:note"
+   }
+  },
+  {
+   "pointer": {
+    "x": 87,
+    "y": 76,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 87,
+    "y": 78,
+    "button": "left"
+   }
+  },
+  {
+   "restore": 1
+  },
+  {
+   "pointer": {
+    "x": 240,
+    "y": 158,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 13,
+    "y": 96,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "take",
+    "target": "hotspot:hall/duster",
+    "with": "item:cellar_key"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 142,
+    "y": 6,
+    "button": "left"
+   }
+  },
+  {
+   "type": "dance cook"
+  },
+  {
+   "pointer": {
+    "x": 48,
+    "y": 77,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 309,
+    "y": 101,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "talk",
+    "target": "hotspot:kitchen/stove"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "pointer": {
+    "x": 173,
+    "y": 19,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 140,
+    "y": 64,
+    "button": "left"
+   }
+  },
+  {
+   "type": "take the door"
+  },
+  {
+   "selectVerb": "take"
+  },
+  {
+   "untilIdle": 1500
+  }
+ ]
+}

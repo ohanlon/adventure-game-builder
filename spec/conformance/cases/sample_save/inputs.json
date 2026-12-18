@@ -1,0 +1,20 @@
+{
+  "formatVersion": "1.0.0",
+  "note": "Save refused during a dialogue choice, restore returns to the saved hash.",
+  "steps": [
+    {"untilIdle": 1500},
+    {"interact": {"verb": "take", "target": "hotspot:hall/duster"}},
+    {"untilIdle": 1500},
+    {"save": 1},
+    {"interact": {"verb": "talk", "target": "char:lady"}},
+    {"untilIdle": 1500},
+    {"save": 2},
+    {"chooseOption": 0},
+    {"untilIdle": 1500},
+    {"chooseOption": 2},
+    {"untilIdle": 1500},
+    {"restore": 1},
+    {"advance": 2},
+    {"interact": {"verb": "look", "target": "item:duster"}}
+  ]
+}

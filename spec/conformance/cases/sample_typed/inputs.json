@@ -1,0 +1,60 @@
+{
+  "formatVersion": "1.0.0",
+  "note": "see case.json",
+  "steps": [
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "dance"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "grab the feather duster"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "use duster"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "look at the portrait"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "use duster on portrait"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "x note"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "go to the kitchen"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "take sausages"
+    },
+    {
+      "untilIdle": 1500
+    },
+    {
+      "type": "i"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/trace-event.schema.json",
+  "title": "Trace event (one per line in expected.trace.jsonl)",
+  "type": "object",
+  "required": [
+    "tick",
+    "ev"
+  ],
+  "properties": {
+    "tick": {
+      "type": "integer"
+    },
+    "ev": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Event kinds and fields are listed in spec/conformance/README.md."
+}

@@ -1,0 +1,139 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "lady_chat",
+  "start": "menu",
+  "nodes": [
+    {
+      "id": "menu",
+      "do": [
+        {
+          "do": "if",
+          "when": {
+            "var": "lady_met",
+            "op": "==",
+            "value": false
+          },
+          "then": [
+            {
+              "do": "say",
+              "who": "lady",
+              "text": "dlg.lady.greet"
+            },
+            {
+              "do": "set",
+              "var": "lady_met",
+              "value": true
+            }
+          ],
+          "else": [
+            {
+              "do": "say",
+              "who": "lady",
+              "text": "dlg.lady.again"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "trousers",
+          "text": "dlg.lady.opt.trousers",
+          "once": true,
+          "do": [
+            {
+              "do": "say",
+              "who": "lady",
+              "text": "dlg.lady.trousers"
+            },
+            {
+              "do": "say",
+              "who": "dolly",
+              "text": "dlg.dolly.trousers"
+            },
+            {
+              "do": "set",
+              "var": "knows_dog",
+              "value": true
+            },
+            {
+              "do": "award",
+              "award": "learned_dog"
+            }
+          ]
+        },
+        {
+          "id": "flatter",
+          "text": "dlg.lady.opt.flatter",
+          "when": {
+            "not": {
+              "var": "lady_insulted",
+              "op": "==",
+              "value": true
+            }
+          },
+          "once": true,
+          "do": [
+            {
+              "do": "say",
+              "who": "lady",
+              "text": "dlg.lady.flattered"
+            },
+            {
+              "do": "set",
+              "var": "lady_charmed",
+              "value": true
+            },
+            {
+              "do": "giveItem",
+              "item": "cellar_key"
+            },
+            {
+              "do": "award",
+              "award": "got_key"
+            }
+          ]
+        },
+        {
+          "id": "insult",
+          "text": "dlg.lady.opt.insult",
+          "when": {
+            "not": {
+              "var": "lady_charmed",
+              "op": "==",
+              "value": true
+            }
+          },
+          "once": true,
+          "do": [
+            {
+              "do": "say",
+              "who": "lady",
+              "text": "dlg.lady.insulted"
+            },
+            {
+              "do": "set",
+              "var": "lady_insulted",
+              "value": true
+            },
+            {
+              "do": "enableHotspot",
+              "target": "hotspot:library/spare_key"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "text": "dlg.lady.opt.leave",
+          "do": [
+            {
+              "do": "say",
+              "who": "dolly",
+              "text": "dlg.dolly.leave"
+            }
+          ],
+          "goto": "$end"
+        }
+      ]
+    }
+  ]
+}

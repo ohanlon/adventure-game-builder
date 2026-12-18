@@ -1,0 +1,46 @@
+{
+  "formatVersion": "1.0.0",
+  "max": 50,
+  "awards": [
+    {
+      "id": "note_found",
+      "points": 5,
+      "text": "award.note_found"
+    },
+    {
+      "id": "learned_dog",
+      "points": 5,
+      "text": "award.learned_dog"
+    },
+    {
+      "id": "got_key",
+      "points": 5,
+      "text": "award.got_key"
+    },
+    {
+      "id": "got_brandy",
+      "points": 5,
+      "text": "award.got_brandy"
+    },
+    {
+      "id": "cook_gone",
+      "points": 5,
+      "text": "award.cook_gone"
+    },
+    {
+      "id": "sausage_soaked",
+      "points": 5,
+      "text": "award.sausage_soaked"
+    },
+    {
+      "id": "dog_asleep",
+      "points": 10,
+      "text": "award.dog_asleep"
+    },
+    {
+      "id": "trousers_returned",
+      "points": 10,
+      "text": "award.trousers_returned"
+    }
+  ]
+}

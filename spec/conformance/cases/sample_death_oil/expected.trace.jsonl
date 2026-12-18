@@ -1,0 +1,83 @@
+{"ev":"step","n":0,"tick":0}
+{"ev":"room.enter","firstEnter":true,"marker":"start","room":"hall","tick":0}
+{"asset":"mus_manor","ev":"music","loop":true,"tick":0}
+{"ev":"rule.fired","rule":"hall_intro","scope":"room","tick":0}
+{"ev":"narrate","key":"hall.intro","lines":["Thistlewick Hall, five o'clock.","The guests arrive at six and his","lordship's trousers have left","without him."],"rect":[64,28,192,36],"tick":0,"ticks":214,"who":"narrator"}
+{"ev":"checkpoint","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","slot":0,"tick":214}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":215}
+{"ev":"step","n":1,"tick":215}
+{"ev":"input","kind":"interact","target":"char:lady","tick":215,"verb":"talk","with":""}
+{"ev":"interaction","target":"char:lady","tick":215,"verb":"talk","via":"rule:talk_lady"}
+{"ev":"rule.fired","rule":"talk_lady","scope":"room","tick":215}
+{"dialogue":"lady_chat","ev":"dialogue.start","tick":215}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":215}
+{"ev":"say","key":"dlg.lady.greet","lines":["Dolly, darling. You look","positively furtive. It suits you."],"rect":[118,93,198,18],"tick":215,"ticks":116,"who":"lady"}
+{"ev":"state.hash","hash":"3f5e0d207b932f73bac8f4bcd3c3de987a0f01bb6995010aeeede506236e55dd","tick":216}
+{"ev":"step","n":2,"tick":216}
+{"ev":"var.set","new":true,"old":false,"tick":331,"var":"lady_met"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"trousers","key":"dlg.lady.opt.trousers"},{"id":"flatter","key":"dlg.lady.opt.flatter"},{"id":"insult","key":"dlg.lady.opt.insult"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":331}
+{"ev":"state.hash","hash":"2b0cb3913358f290055a3b1c1bb9591c6b1c25067d9680e77aa692c65398c35e","tick":332}
+{"ev":"step","n":3,"tick":332}
+{"ev":"input","index":1,"kind":"chooseOption","tick":332}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":1,"node":"menu","option":"flatter","tick":332}
+{"ev":"say","key":"dlg.lady.flattered","lines":["Radiant! Take this, you","silver-tongued scoundrel. It","opens the cellar. Don't ask","what's in it."],"rect":[146,75,168,36],"tick":332,"ticks":188,"who":"lady"}
+{"ev":"state.hash","hash":"dfc9660d60c9a70760b1247b3138809490d8561526193460fb4c067b967d445f","tick":333}
+{"ev":"step","n":4,"tick":333}
+{"ev":"var.set","new":true,"old":false,"tick":520,"var":"lady_charmed"}
+{"ev":"inv.add","item":"cellar_key","tick":520}
+{"award":"got_key","ev":"score","points":5,"tick":520,"total":5}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":520}
+{"ev":"say","key":"dlg.lady.again","lines":["Yes, darling? Make it","interesting."],"rect":[167,93,126,18],"tick":520,"ticks":68,"who":"lady"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"trousers","key":"dlg.lady.opt.trousers"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":588}
+{"ev":"state.hash","hash":"5040d9fe5e746b0f90cbe8bb79a835a44a0a64352a438ff57e0c224272e9c98c","tick":589}
+{"ev":"step","n":5,"tick":589}
+{"ev":"input","index":1,"kind":"chooseOption","tick":589}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":1,"node":"menu","option":"leave","tick":589}
+{"ev":"say","key":"dlg.dolly.leave","lines":["That will be all, madam. I shall","resume my dusting."],"rect":[64,109,192,18],"tick":589,"ticks":102,"who":"dolly"}
+{"ev":"state.hash","hash":"7690eba24911f4396ec6f8d6acd05835d2651e97f93c818948f7b58ad7010346","tick":590}
+{"ev":"step","n":6,"tick":590}
+{"dialogue":"lady_chat","ev":"dialogue.end","tick":691}
+{"ev":"state.hash","hash":"7690eba24911f4396ec6f8d6acd05835d2651e97f93c818948f7b58ad7010346","tick":692}
+{"ev":"step","n":7,"tick":692}
+{"ev":"input","kind":"interact","target":"exit:hall/cellar_door","tick":692,"verb":"use","with":"item:cellar_key"}
+{"ev":"interaction","target":"exit:hall/cellar_door","tick":692,"verb":"use","via":"rule:unlock_cellar","with":"item:cellar_key"}
+{"ev":"rule.fired","rule":"unlock_cellar","scope":"room","tick":692}
+{"ev":"var.set","new":true,"old":false,"tick":692,"var":"cellar_unlocked"}
+{"ev":"narrate","key":"hall.unlock","lines":["The key turns with a click that","sounds suspiciously like a","chuckle."],"rect":[67,28,186,27],"tick":692,"ticks":134,"who":"narrator"}
+{"ev":"state.hash","hash":"a26907512e12b7ba53c2ccd1e983f6b429a490d0a882db0cdedf2c103d323af2","tick":693}
+{"ev":"step","n":8,"tick":693}
+{"ev":"state.hash","hash":"a26907512e12b7ba53c2ccd1e983f6b429a490d0a882db0cdedf2c103d323af2","tick":827}
+{"ev":"step","n":9,"tick":827}
+{"ev":"input","kind":"interact","target":"exit:hall/cellar_door","tick":827,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:hall/cellar_door","tick":827,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"hall","tick":827}
+{"ev":"room.enter","firstEnter":true,"marker":"from_hall","room":"cellar","tick":827}
+{"ev":"checkpoint","hash":"9f02119e43f5475791f224734bc67e1f4d6f36b641a2dfb3729dd5203e1f2a17","slot":0,"tick":827}
+{"ev":"state.hash","hash":"9f02119e43f5475791f224734bc67e1f4d6f36b641a2dfb3729dd5203e1f2a17","tick":828}
+{"ev":"step","n":10,"tick":828}
+{"ev":"state.hash","hash":"9f02119e43f5475791f224734bc67e1f4d6f36b641a2dfb3729dd5203e1f2a17","tick":828}
+{"ev":"step","n":11,"tick":828}
+{"ev":"input","kind":"interact","target":"hotspot:cellar/odd_bottle","tick":828,"verb":"use","with":""}
+{"ev":"interaction","target":"hotspot:cellar/odd_bottle","tick":828,"verb":"use","via":"rule:drink_odd"}
+{"ev":"rule.fired","rule":"drink_odd","scope":"room","tick":828}
+{"ev":"narrate","key":"cellar.oil","lines":["You take a long, confident swig.","It tastes of regret and lamp","wicks."],"rect":[64,28,192,27],"tick":828,"ticks":136,"who":"narrator"}
+{"ev":"state.hash","hash":"d2f0c3bef80d25b0dc8150374d753e4662d9e0c2f5ade3c1beaa69a60ecff65a","tick":829}
+{"ev":"step","n":12,"tick":829}
+{"ending":"lamp_oil","ev":"ending","kind":"death","tick":964}
+{"ev":"state.hash","hash":"a8793504c4bf04eea82d11daa63600e5480acc0e12669bac69e5f9efa3177b53","tick":965}
+{"ev":"step","n":13,"tick":965}
+{"ev":"restore","hash":"9f02119e43f5475791f224734bc67e1f4d6f36b641a2dfb3729dd5203e1f2a17","slot":0,"tick":965}
+{"ev":"state.hash","hash":"9f02119e43f5475791f224734bc67e1f4d6f36b641a2dfb3729dd5203e1f2a17","tick":966}
+{"ev":"step","n":14,"tick":966}
+{"ev":"state.hash","hash":"9f02119e43f5475791f224734bc67e1f4d6f36b641a2dfb3729dd5203e1f2a17","tick":966}
+{"ev":"step","n":15,"tick":966}
+{"ev":"input","kind":"interact","target":"hotspot:cellar/brandy_bottle","tick":966,"verb":"take","with":""}
+{"ev":"interaction","target":"hotspot:cellar/brandy_bottle","tick":966,"verb":"take","via":"rule:take_brandy"}
+{"ev":"rule.fired","rule":"take_brandy","scope":"room","tick":966}
+{"ev":"inv.add","item":"brandy","tick":966}
+{"ev":"hotspot.enabled","target":"hotspot:cellar/brandy_bottle","tick":966,"value":false}
+{"ev":"narrate","key":"cellar.brandy","lines":["You liberate the brandy. For","medicinal purposes, naturally."],"rect":[70,28,180,18],"tick":966,"ticks":118,"who":"narrator"}
+{"ev":"state.hash","hash":"13571a77fc47fbc6d0e26cfd650237dce9d3f4c6c28da5fff24dd890fffa2e55","tick":967}
+{"ev":"step","n":16,"tick":967}
+{"award":"got_brandy","ev":"score","points":5,"tick":1084,"total":10}
+{"ev":"state.hash","hash":"f5ca9b3b60bea569c2fc4f4db582b62f65be19d7c694f7f6069328bdbdfe73ce","tick":1085}

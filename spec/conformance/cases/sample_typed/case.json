@@ -1,0 +1,4 @@
+{
+  "project": "samples/thistlewick",
+  "note": "Typed commands: synonyms, article stripping, a parse failure, an ambiguous noun, a verb with a missing second object, an item used on a thing, an exit."
+}

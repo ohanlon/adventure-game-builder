@@ -1,0 +1,9 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "key",
+  "name": "item.key.name.t1",
+  "icon": "icon_key",
+  "responses": {
+    "look": "item.key.look.t1"
+  }
+}

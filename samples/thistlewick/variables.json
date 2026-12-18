@@ -1,0 +1,50 @@
+{
+  "formatVersion": "1.0.0",
+  "variables": [
+    {
+      "id": "lady_met",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "knows_dog",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "lady_charmed",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "lady_insulted",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "cook_away",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "cellar_unlocked",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "sausage_soaked",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "dog_asleep",
+      "type": "bool",
+      "initial": false
+    },
+    {
+      "id": "bark",
+      "type": "int",
+      "initial": 0
+    }
+  ]
+}

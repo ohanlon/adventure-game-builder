@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/assets.schema.json",
+  "title": "Asset manifest (assets.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "assets"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "spritesheet",
+              "audio",
+              "music",
+              "font",
+              "cursor"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "description": "Path relative to assets/. If missing on disk, the placeholder is used."
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "anchor": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "placeholder": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "durationMs": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

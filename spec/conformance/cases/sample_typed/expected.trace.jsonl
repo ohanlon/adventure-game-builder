@@ -1,0 +1,83 @@
+{"ev":"step","n":0,"tick":0}
+{"ev":"room.enter","firstEnter":true,"marker":"start","room":"hall","tick":0}
+{"asset":"mus_manor","ev":"music","loop":true,"tick":0}
+{"ev":"rule.fired","rule":"hall_intro","scope":"room","tick":0}
+{"ev":"narrate","key":"hall.intro","lines":["Thistlewick Hall, five o'clock.","The guests arrive at six and his","lordship's trousers have left","without him."],"rect":[64,28,192,36],"tick":0,"ticks":214,"who":"narrator"}
+{"ev":"checkpoint","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","slot":0,"tick":214}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":215}
+{"ev":"step","n":1,"tick":215}
+{"ev":"input","kind":"type","text":"dance","tick":215}
+{"ev":"parse.error","key":"builtin.parse.unknown_verb","text":"dance","tick":215}
+{"ev":"narrate","key":"builtin.parse.unknown_verb","lines":["I don't know how to \"dance\"."],"rect":[76,28,168,9],"tick":215,"ticks":56,"who":"narrator"}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":216}
+{"ev":"step","n":2,"tick":216}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":272}
+{"ev":"step","n":3,"tick":272}
+{"ev":"input","kind":"type","text":"grab the feather duster","tick":272}
+{"ev":"parse","target":"hotspot:hall/duster","text":"grab the feather duster","tick":272,"verb":"take","with":""}
+{"ev":"interaction","target":"hotspot:hall/duster","tick":272,"verb":"take","via":"rule:take_duster"}
+{"ev":"rule.fired","rule":"take_duster","scope":"room","tick":272}
+{"ev":"inv.add","item":"duster","tick":272}
+{"ev":"hotspot.enabled","target":"hotspot:hall/duster","tick":272,"value":false}
+{"ev":"narrate","key":"hall.take_duster","lines":["You take the duster. Every butler","needs a weapon of choice."],"rect":[61,28,198,18],"tick":272,"ticks":118,"who":"narrator"}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":273}
+{"ev":"step","n":4,"tick":273}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":391}
+{"ev":"step","n":5,"tick":391}
+{"ev":"input","kind":"type","text":"use duster","tick":391}
+{"ev":"parse.error","key":"builtin.parse.second","text":"use duster","tick":391}
+{"ev":"narrate","key":"builtin.parse.second","lines":["Use the duster on what?"],"rect":[91,28,138,9],"tick":391,"ticks":46,"who":"narrator"}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":392}
+{"ev":"step","n":6,"tick":392}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":438}
+{"ev":"step","n":7,"tick":438}
+{"ev":"input","kind":"type","text":"look at the portrait","tick":438}
+{"ev":"parse","target":"hotspot:hall/portrait","text":"look at the portrait","tick":438,"verb":"look","with":""}
+{"ev":"interaction","target":"hotspot:hall/portrait","tick":438,"verb":"look","via":"response"}
+{"ev":"narrate","key":"hotspot.portrait.look","lines":["A portrait of the late Lord","Thistlewick's second cousin. His","eyes follow you, mostly your","pockets."],"rect":[64,28,192,36],"tick":438,"ticks":196,"who":"narrator"}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":439}
+{"ev":"step","n":8,"tick":439}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":635}
+{"ev":"step","n":9,"tick":635}
+{"ev":"input","kind":"type","text":"use duster on portrait","tick":635}
+{"ev":"parse","target":"hotspot:hall/portrait","text":"use duster on portrait","tick":635,"verb":"use","with":"item:duster"}
+{"ev":"interaction","target":"hotspot:hall/portrait","tick":635,"verb":"use","via":"rule:dust_portrait","with":"item:duster"}
+{"ev":"rule.fired","rule":"dust_portrait","scope":"room","tick":635}
+{"ev":"narrate","key":"hall.dust","lines":["You dust the portrait with","vigour. A scented note flutters","out of the frame. Even the dead","have admirers."],"rect":[67,28,186,36],"tick":635,"ticks":210,"who":"narrator"}
+{"ev":"state.hash","hash":"f29ccf8f4faa12bdc51566af822ece50f638b39d6a7c83289fcd7e47d15e602a","tick":636}
+{"ev":"step","n":10,"tick":636}
+{"ev":"inv.add","item":"note","tick":845}
+{"award":"note_found","ev":"score","points":5,"tick":845,"total":5}
+{"ev":"state.hash","hash":"8ee7e354ab5552616292b44e5a390100d048954f12165f5d3ef640d9511e045c","tick":846}
+{"ev":"step","n":11,"tick":846}
+{"ev":"input","kind":"type","text":"x note","tick":846}
+{"ev":"parse","target":"item:note","text":"x note","tick":846,"verb":"look","with":""}
+{"ev":"interaction","target":"item:note","tick":846,"verb":"look","via":"response"}
+{"ev":"narrate","key":"item.note.look","lines":["\"Meet me in the cellar. Bring the","good brandy. -H.\" It smells of","lavender and poor decisions."],"rect":[61,28,198,27],"tick":846,"ticks":186,"who":"narrator"}
+{"ev":"state.hash","hash":"8ee7e354ab5552616292b44e5a390100d048954f12165f5d3ef640d9511e045c","tick":847}
+{"ev":"step","n":12,"tick":847}
+{"ev":"state.hash","hash":"8ee7e354ab5552616292b44e5a390100d048954f12165f5d3ef640d9511e045c","tick":1033}
+{"ev":"step","n":13,"tick":1033}
+{"ev":"input","kind":"type","text":"go to the kitchen","tick":1033}
+{"ev":"parse","target":"exit:hall/kitchen_door","text":"go to the kitchen","tick":1033,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:hall/kitchen_door","tick":1033,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"hall","tick":1033}
+{"ev":"room.enter","firstEnter":true,"marker":"from_hall","room":"kitchen","tick":1033}
+{"ev":"checkpoint","hash":"923557ab114502482c8a37ced929bb78083a356d51f698e1186e5d146e68d115","slot":0,"tick":1033}
+{"ev":"state.hash","hash":"923557ab114502482c8a37ced929bb78083a356d51f698e1186e5d146e68d115","tick":1034}
+{"ev":"step","n":14,"tick":1034}
+{"ev":"state.hash","hash":"923557ab114502482c8a37ced929bb78083a356d51f698e1186e5d146e68d115","tick":1034}
+{"ev":"step","n":15,"tick":1034}
+{"ev":"input","kind":"type","text":"take sausages","tick":1034}
+{"ev":"parse","target":"hotspot:kitchen/sausages","text":"take sausages","tick":1034,"verb":"take","with":""}
+{"ev":"interaction","target":"hotspot:kitchen/sausages","tick":1034,"verb":"take","via":"rule:take_sausage_denied"}
+{"ev":"rule.fired","rule":"take_sausage_denied","scope":"room","tick":1034}
+{"ev":"say","key":"kitchen.cook.slap","lines":["Hands off, Fenwick! Those are for","the guests. Mostly."],"rect":[21,97,198,18],"tick":1034,"ticks":106,"who":"cook"}
+{"ev":"state.hash","hash":"cc1e214e144ff09a018243da62bb4303f4572b7cb830813b0bc583cdc807d3f4","tick":1035}
+{"ev":"step","n":16,"tick":1035}
+{"ev":"state.hash","hash":"cc1e214e144ff09a018243da62bb4303f4572b7cb830813b0bc583cdc807d3f4","tick":1141}
+{"ev":"step","n":17,"tick":1141}
+{"ev":"input","kind":"type","text":"i","tick":1141}
+{"ev":"parse","target":"","text":"i","tick":1141,"verb":"inventory","with":""}
+{"ev":"ui","inventory":true,"item":"","tick":1141,"verb":"inventory"}
+{"ev":"state.hash","hash":"cc1e214e144ff09a018243da62bb4303f4572b7cb830813b0bc583cdc807d3f4","tick":1142}

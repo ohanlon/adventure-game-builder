@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/scenario.schema.json",
+  "title": "Play-from-here scenario (scenarios/*.scenario.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "room"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/note"
+    },
+    "room": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "marker": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "vars": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/literal"
+      }
+    },
+    "awarded": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "visited": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/dialogue.schema.json",
+  "title": "Dialogue (dialogues/<id>.dialogue.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "id",
+    "start",
+    "nodes"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/note"
+    },
+    "start": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "do": {
+            "$ref": "common.schema.json#/$defs/actions"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "text"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "text": {
+                  "$ref": "common.schema.json#/$defs/textKey"
+                },
+                "when": {
+                  "$ref": "common.schema.json#/$defs/condition"
+                },
+                "once": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Hidden after chosen."
+                },
+                "do": {
+                  "$ref": "common.schema.json#/$defs/actions"
+                },
+                "goto": {
+                  "oneOf": [
+                    {
+                      "$ref": "common.schema.json#/$defs/id"
+                    },
+                    {
+                      "const": "$end"
+                    },
+                    {
+                      "const": "$return"
+                    }
+                  ],
+                  "description": "Next node id; $end finishes the dialogue."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

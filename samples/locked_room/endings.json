@@ -1,0 +1,12 @@
+{
+  "formatVersion": "1.0.0",
+  "endings": [
+    {
+      "id": "free",
+      "kind": "win",
+      "title": "ending.free.title.t1",
+      "text": "ending.free.text.t1",
+      "retry": false
+    }
+  ]
+}

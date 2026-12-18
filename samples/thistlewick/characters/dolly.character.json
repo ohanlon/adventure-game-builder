@@ -1,0 +1,26 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "dolly",
+  "name": "char.dolly.name",
+  "isPlayer": true,
+  "speechColor": "#7ec8ff",
+  "height": 40,
+  "walkSpeed": 60,
+  "polygonHalfWidth": 10,
+  "animations": {
+    "idle_s": {
+      "asset": "dolly_sprite",
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "wave": {
+      "asset": "dolly_sprite",
+      "frames": 4,
+      "fps": 8
+    }
+  },
+  "responses": {
+    "look": "char.dolly.look"
+  }
+}

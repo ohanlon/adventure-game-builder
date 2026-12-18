@@ -1,0 +1,23 @@
+{
+  "formatVersion": "1.0.0",
+  "note": "Flatter branch, locked exit opened, death by lamp oil, retry, and the correct bottle afterwards.",
+  "steps": [
+    {"untilIdle": 1500},
+    {"interact": {"verb": "talk", "target": "char:lady"}},
+    {"untilIdle": 1500},
+    {"chooseOption": 1},
+    {"untilIdle": 1500},
+    {"chooseOption": 1},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "use", "target": "exit:hall/cellar_door", "with": "item:cellar_key"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "walk", "target": "exit:hall/cellar_door"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "use", "target": "hotspot:cellar/odd_bottle"}},
+    {"untilIdle": 1500},
+    {"retry": true},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "take", "target": "hotspot:cellar/brandy_bottle"}},
+    {"untilIdle": 1500}
+  ]
+}

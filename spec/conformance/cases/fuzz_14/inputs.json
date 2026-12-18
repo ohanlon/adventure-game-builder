@@ -1,0 +1,418 @@
+{
+ "formatVersion": "1.0.0",
+ "note": "see case.json",
+ "steps": [
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 11,
+    "y": 140,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "save": 1
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "hotspot:arena/chest",
+    "with": "item:coin"
+   }
+  },
+  {
+   "pointer": {
+    "x": 178,
+    "y": 152,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "pointer": {
+    "x": 307,
+    "y": 117,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 101,
+    "y": 20,
+    "button": "left"
+   }
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 120
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "restore": 2
+  },
+  {
+   "pointer": {
+    "x": 45,
+    "y": 76,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "save": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "look"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 1
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "char:pip"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "talk to stove on brandy"
+  },
+  {
+   "pointer": {
+    "x": 10,
+    "y": 122,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "use brandy"
+  },
+  {
+   "advance": 30
+  },
+  {
+   "pointer": {
+    "x": 47,
+    "y": 78,
+    "button": "left"
+   }
+  },
+  {
+   "save": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 48,
+    "y": 73,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "inventory note"
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 43,
+    "y": 75,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 265,
+    "y": 131,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "look"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 46,
+    "y": 74,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 10,
+    "y": 118,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "retry": true
+  },
+  {
+   "pointer": {
+    "x": 263,
+    "y": 131,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 292,
+    "y": 95,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 305,
+    "y": 118,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "save": 99
+  },
+  {
+   "pointer": {
+    "x": 265,
+    "y": 130,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 302,
+    "y": 118,
+    "button": "left"
+   }
+  },
+  {
+   "restore": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "pointer": {
+    "x": 267,
+    "y": 129,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "save": 2
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 10,
+    "y": 120,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "item:coin"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 7
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 1
+  },
+  {
+   "retry": true
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "type": "talk to trousers"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "selectVerb": "look"
+  },
+  {
+   "type": "talk to door on key"
+  },
+  {
+   "type": "look sausages"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "item:coin"
+   }
+  },
+  {
+   "retry": true
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "hotspot:arena/chest",
+    "with": "item:coin"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 3
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "pointer": {
+    "x": 197,
+    "y": 74,
+    "button": "left"
+   }
+  }
+ ]
+}

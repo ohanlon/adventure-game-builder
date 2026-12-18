@@ -1,0 +1,9 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "duster",
+  "name": "item.duster.name",
+  "icon": "icon_duster",
+  "responses": {
+    "look": "item.duster.look"
+  }
+}

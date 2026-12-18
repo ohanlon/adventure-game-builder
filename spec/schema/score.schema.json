@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/score.schema.json",
+  "title": "Score and awards (score.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "max",
+    "awards"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "max": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "awards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "points",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "$ref": "common.schema.json#/$defs/textKey"
+          },
+          "note": {
+            "$ref": "common.schema.json#/$defs/note"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

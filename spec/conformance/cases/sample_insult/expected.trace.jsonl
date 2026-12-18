@@ -1,0 +1,74 @@
+{"ev":"step","n":0,"tick":0}
+{"ev":"room.enter","firstEnter":true,"marker":"start","room":"hall","tick":0}
+{"asset":"mus_manor","ev":"music","loop":true,"tick":0}
+{"ev":"rule.fired","rule":"hall_intro","scope":"room","tick":0}
+{"ev":"narrate","key":"hall.intro","lines":["Thistlewick Hall, five o'clock.","The guests arrive at six and his","lordship's trousers have left","without him."],"rect":[64,28,192,36],"tick":0,"ticks":214,"who":"narrator"}
+{"ev":"checkpoint","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","slot":0,"tick":214}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":215}
+{"ev":"step","n":1,"tick":215}
+{"ev":"input","kind":"interact","target":"exit:hall/cellar_door","tick":215,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:hall/cellar_door","tick":215,"verb":"walk","via":"implicit_exit"}
+{"ev":"narrate","key":"room.hall.cellar_locked","lines":["The cellar door is locked. It is","the only thing in this house that","is."],"rect":[61,28,198,27],"tick":215,"ticks":140,"who":"narrator"}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":216}
+{"ev":"step","n":2,"tick":216}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":356}
+{"ev":"step","n":3,"tick":356}
+{"ev":"input","kind":"interact","target":"char:lady","tick":356,"verb":"talk","with":""}
+{"ev":"interaction","target":"char:lady","tick":356,"verb":"talk","via":"rule:talk_lady"}
+{"ev":"rule.fired","rule":"talk_lady","scope":"room","tick":356}
+{"dialogue":"lady_chat","ev":"dialogue.start","tick":356}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":356}
+{"ev":"say","key":"dlg.lady.greet","lines":["Dolly, darling. You look","positively furtive. It suits you."],"rect":[118,93,198,18],"tick":356,"ticks":116,"who":"lady"}
+{"ev":"state.hash","hash":"3f5e0d207b932f73bac8f4bcd3c3de987a0f01bb6995010aeeede506236e55dd","tick":357}
+{"ev":"step","n":4,"tick":357}
+{"ev":"var.set","new":true,"old":false,"tick":472,"var":"lady_met"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"trousers","key":"dlg.lady.opt.trousers"},{"id":"flatter","key":"dlg.lady.opt.flatter"},{"id":"insult","key":"dlg.lady.opt.insult"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":472}
+{"ev":"state.hash","hash":"2b0cb3913358f290055a3b1c1bb9591c6b1c25067d9680e77aa692c65398c35e","tick":473}
+{"ev":"step","n":5,"tick":473}
+{"ev":"input","index":2,"kind":"chooseOption","tick":473}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":2,"node":"menu","option":"insult","tick":473}
+{"ev":"say","key":"dlg.lady.insulted","lines":["How dare you! Here, have your","key, and be gone from my sight. I","have thrown it in the library."],"rect":[118,84,198,27],"tick":473,"ticks":188,"who":"lady"}
+{"ev":"state.hash","hash":"a3a23ba61c1d74c2dfd6455bf50a1dbfbde7cae8e92cbe16257ce83209693e07","tick":474}
+{"ev":"step","n":6,"tick":474}
+{"ev":"var.set","new":true,"old":false,"tick":661,"var":"lady_insulted"}
+{"ev":"hotspot.enabled","target":"hotspot:library/spare_key","tick":661,"value":true}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":661}
+{"ev":"say","key":"dlg.lady.again","lines":["Yes, darling? Make it","interesting."],"rect":[167,93,126,18],"tick":661,"ticks":68,"who":"lady"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"trousers","key":"dlg.lady.opt.trousers"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":729}
+{"ev":"state.hash","hash":"6f6acd9717927a8e9c1bb9b9d5492ed71fdba3ae0f166edd180437ca1b66f9da","tick":730}
+{"ev":"step","n":7,"tick":730}
+{"ev":"input","index":1,"kind":"chooseOption","tick":730}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":1,"node":"menu","option":"leave","tick":730}
+{"ev":"say","key":"dlg.dolly.leave","lines":["That will be all, madam. I shall","resume my dusting."],"rect":[64,109,192,18],"tick":730,"ticks":102,"who":"dolly"}
+{"ev":"state.hash","hash":"87a5d98dc10e5f72ebfde3643c1c2435933e925a088083eaf66eba0b4d932286","tick":731}
+{"ev":"step","n":8,"tick":731}
+{"dialogue":"lady_chat","ev":"dialogue.end","tick":832}
+{"ev":"state.hash","hash":"87a5d98dc10e5f72ebfde3643c1c2435933e925a088083eaf66eba0b4d932286","tick":833}
+{"ev":"step","n":9,"tick":833}
+{"ev":"input","kind":"interact","target":"exit:hall/library_door","tick":833,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:hall/library_door","tick":833,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"hall","tick":833}
+{"ev":"room.enter","firstEnter":true,"marker":"from_hall","room":"library","tick":833}
+{"ev":"checkpoint","hash":"81c824f08a4ac711e47671faa56423ede8bda899c3bdd3f16dc9a37661cc0d6d","slot":0,"tick":833}
+{"ev":"state.hash","hash":"81c824f08a4ac711e47671faa56423ede8bda899c3bdd3f16dc9a37661cc0d6d","tick":834}
+{"ev":"step","n":10,"tick":834}
+{"ev":"state.hash","hash":"81c824f08a4ac711e47671faa56423ede8bda899c3bdd3f16dc9a37661cc0d6d","tick":834}
+{"ev":"step","n":11,"tick":834}
+{"ev":"input","kind":"interact","target":"hotspot:library/spare_key","tick":834,"verb":"take","with":""}
+{"ev":"interaction","target":"hotspot:library/spare_key","tick":834,"verb":"take","via":"rule:take_spare_key"}
+{"ev":"rule.fired","rule":"take_spare_key","scope":"room","tick":834}
+{"ev":"inv.add","item":"cellar_key","tick":834}
+{"ev":"hotspot.enabled","target":"hotspot:library/spare_key","tick":834,"value":false}
+{"ev":"narrate","key":"library.key","lines":["You pocket the key. Her","ladyship's pride is bruised, but","her aim is excellent."],"rect":[64,28,192,27],"tick":834,"ticks":156,"who":"narrator"}
+{"ev":"state.hash","hash":"6987abdfef6a12e2c3a5bb7c46fb49f9c42fb41602092b4748aed7eeac184a2e","tick":835}
+{"ev":"step","n":12,"tick":835}
+{"ev":"state.hash","hash":"6987abdfef6a12e2c3a5bb7c46fb49f9c42fb41602092b4748aed7eeac184a2e","tick":991}
+{"ev":"step","n":13,"tick":991}
+{"ev":"input","kind":"interact","target":"exit:library/hall_door","tick":991,"verb":"walk","with":""}
+{"ev":"interaction","target":"exit:library/hall_door","tick":991,"verb":"walk","via":"implicit_exit"}
+{"ev":"room.exit","room":"library","tick":991}
+{"ev":"room.enter","firstEnter":false,"marker":"from_library","room":"hall","tick":991}
+{"ev":"checkpoint","hash":"8f2ae5908e7e1dee967ed27ecab66bccefe19b53f33f59bb157888c33956129f","slot":0,"tick":991}
+{"ev":"state.hash","hash":"8f2ae5908e7e1dee967ed27ecab66bccefe19b53f33f59bb157888c33956129f","tick":992}
+{"ev":"step","n":14,"tick":992}
+{"ev":"state.hash","hash":"8f2ae5908e7e1dee967ed27ecab66bccefe19b53f33f59bb157888c33956129f","tick":992}

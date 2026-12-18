@@ -1,0 +1,419 @@
+{
+ "formatVersion": "1.0.0",
+ "note": "see case.json",
+ "steps": [
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 303,
+    "y": 120,
+    "button": "left"
+   }
+  },
+  {
+   "restore": 2
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "save": 2
+  },
+  {
+   "advance": 120
+  },
+  {
+   "pointer": {
+    "x": 9,
+    "y": 121,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": "coin"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "restore": 3
+  },
+  {
+   "pointer": {
+    "x": 263,
+    "y": 128,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 264,
+    "y": 133,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 7,
+    "y": 123,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "look at dog on duster"
+  },
+  {
+   "pointer": {
+    "x": 305,
+    "y": 123,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "room:side"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "advance": 1
+  },
+  {
+   "retry": true
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "save": 2
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "pointer": {
+    "x": 43,
+    "y": 72,
+    "button": "right"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "exit:arena/to_side",
+    "with": "item:coin"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "use",
+    "target": "char:pip"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "room:side",
+    "with": "item:coin"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 262,
+    "y": 128,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 262,
+    "y": 130,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "walk"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "retry": true
+  },
+  {
+   "advance": 7
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "inventory"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "retry": true
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "pointer": {
+    "x": 163,
+    "y": 3,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 301,
+    "y": 117,
+    "button": "left"
+   }
+  },
+  {
+   "pointer": {
+    "x": 11,
+    "y": 119,
+    "button": "left"
+   }
+  },
+  {
+   "selectVerb": "use"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectVerb": "look"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "pointer": {
+    "x": 262,
+    "y": 132,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "advance": 2
+  },
+  {
+   "selectItem": "coin"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "chooseOption": 3
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "room:side"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "type": "give brandy"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "restore": 1
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": "coin"
+  },
+  {
+   "interact": {
+    "verb": "walk",
+    "target": "item:coin"
+   }
+  },
+  {
+   "retry": true
+  },
+  {
+   "selectItem": "coin"
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 264,
+    "y": 128,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "room:arena"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "room:arena",
+    "with": "item:coin"
+   }
+  },
+  {
+   "skip": true
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "selectItem": "coin"
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 42,
+    "y": 76,
+    "button": "left"
+   }
+  },
+  {
+   "untilIdle": 1500
+  },
+  {
+   "pointer": {
+    "x": 46,
+    "y": 73,
+    "button": "right"
+   }
+  },
+  {
+   "selectItem": null
+  },
+  {
+   "chooseOption": 1
+  },
+  {
+   "pointer": {
+    "x": 11,
+    "y": 145,
+    "button": "left"
+   }
+  },
+  {
+   "interact": {
+    "verb": "look",
+    "target": "room:side"
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "formatVersion": "1.0.0",
+  "language": "en",
+  "strings": {
+    "award.first": "First points",
+    "char.pip": "Pip",
+    "end.oops": "Oops",
+    "end.oops.text": "You fell over.",
+    "ex.back": "back",
+    "ex.side": "side room",
+    "fb.look": "Nothing to see.",
+    "game.title": "Mini conformance fixture",
+    "hs.chest": "chest",
+    "hs.sign": "sign",
+    "hs.sign.look": "It says: the quick brown fox jumps over the lazy dog, twice, for emphasis, loudly.",
+    "item.coin": "coin",
+    "nar.anyuse": "A wildcard rule catches it.",
+    "nar.later": "Not a Tuesday.",
+    "nar.side": "A side room.\nWith a line break.",
+    "room.arena": "Arena",
+    "room.side": "Side room",
+    "say.coins": "I have {coins} coins, says {name}. {{braces}}",
+    "verb.inv": "Items",
+    "verb.look": "Look",
+    "verb.use": "Use",
+    "verb.walk": "Walk"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "QuipQuest.Player",
+  "rootNamespace": "QuipQuest.Unity",
+  "references": ["QuipQuest.Core"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

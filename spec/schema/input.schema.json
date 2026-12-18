@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/input.schema.json",
+  "title": "Conformance input script (tests/<case>/inputs.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "steps"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/note"
+    },
+    "scenario": {
+      "type": "string",
+      "description": "Optional scenario file name."
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "pointer"
+            ],
+            "properties": {
+              "pointer": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "integer"
+                  },
+                  "y": {
+                    "type": "integer"
+                  },
+                  "button": {
+                    "enum": [
+                      "left",
+                      "right"
+                    ],
+                    "default": "left"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "selectVerb"
+            ],
+            "properties": {
+              "selectVerb": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "selectItem"
+            ],
+            "properties": {
+              "selectItem": {
+                "oneOf": [
+                  {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "interact"
+            ],
+            "properties": {
+              "interact": {
+                "type": "object",
+                "required": [
+                  "verb",
+                  "target"
+                ],
+                "properties": {
+                  "verb": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "with": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "A typed line for the text parser (spec/parser-spec.md)."
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "chooseOption"
+            ],
+            "properties": {
+              "chooseOption": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "skip"
+            ],
+            "properties": {
+              "skip": {
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "advance"
+            ],
+            "properties": {
+              "advance": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "untilIdle"
+            ],
+            "properties": {
+              "untilIdle": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Max ticks to run until the foreground sequence is idle and waiting for input; failing to idle is a test error."
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "save"
+            ],
+            "properties": {
+              "save": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "restore"
+            ],
+            "properties": {
+              "restore": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "retry"
+            ],
+            "properties": {
+              "retry": {
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

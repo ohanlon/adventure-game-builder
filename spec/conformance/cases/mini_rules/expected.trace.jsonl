@@ -1,0 +1,95 @@
+{"ev":"step","n":0,"tick":0}
+{"ev":"room.enter","firstEnter":true,"marker":"start","room":"arena","tick":0}
+{"ev":"checkpoint","hash":"d6924928baf09f1ddf532cb4f3a0a6f9c27aeeca18301f5080ad3f63e798e0e0","slot":0,"tick":0}
+{"ev":"state.hash","hash":"d6924928baf09f1ddf532cb4f3a0a6f9c27aeeca18301f5080ad3f63e798e0e0","tick":1}
+{"ev":"step","n":1,"tick":1}
+{"ev":"input","kind":"interact","target":"hotspot:arena/sign","tick":1,"verb":"look","with":""}
+{"ev":"interaction","target":"hotspot:arena/sign","tick":1,"verb":"look","via":"response"}
+{"ev":"narrate","key":"hs.sign.look","lines":["It says: the quick","brown fox jumps over","the lazy dog, twice,","for emphasis,","loudly."],"rect":[100,28,120,45],"tick":1,"ticks":164,"who":"narrator"}
+{"ev":"state.hash","hash":"d6924928baf09f1ddf532cb4f3a0a6f9c27aeeca18301f5080ad3f63e798e0e0","tick":2}
+{"ev":"step","n":2,"tick":2}
+{"ev":"state.hash","hash":"d6924928baf09f1ddf532cb4f3a0a6f9c27aeeca18301f5080ad3f63e798e0e0","tick":166}
+{"ev":"step","n":3,"tick":166}
+{"ev":"input","kind":"interact","target":"room:arena","tick":166,"verb":"look","with":""}
+{"ev":"interaction","target":"room:arena","tick":166,"verb":"look","via":"fallback:game|look"}
+{"ev":"narrate","key":"fb.look","lines":["Nothing to see."],"rect":[115,28,90,9],"tick":166,"ticks":45,"who":"narrator"}
+{"ev":"state.hash","hash":"50ec9d24b72b8c180ad98ffd12e995aee4c6163ff960013990ed7527ebd60481","tick":167}
+{"ev":"step","n":4,"tick":167}
+{"ev":"state.hash","hash":"50ec9d24b72b8c180ad98ffd12e995aee4c6163ff960013990ed7527ebd60481","tick":212}
+{"ev":"step","n":5,"tick":212}
+{"ev":"input","kind":"interact","target":"room:arena","tick":212,"verb":"look","with":""}
+{"ev":"interaction","target":"room:arena","tick":212,"verb":"look","via":"fallback:game|look"}
+{"ev":"narrate","key":"fb.look","lines":["Nothing to see."],"rect":[115,28,90,9],"tick":212,"ticks":45,"who":"narrator"}
+{"ev":"state.hash","hash":"0e1e3042ba6fa9be3921b15282273a5494e1cc851149693885364cd002f2f92d","tick":213}
+{"ev":"step","n":6,"tick":213}
+{"ev":"state.hash","hash":"0e1e3042ba6fa9be3921b15282273a5494e1cc851149693885364cd002f2f92d","tick":258}
+{"ev":"step","n":7,"tick":258}
+{"ev":"input","kind":"interact","target":"exit:arena/to_side","tick":258,"verb":"use","with":""}
+{"ev":"interaction","target":"exit:arena/to_side","tick":258,"verb":"use","via":"rule:any_use"}
+{"ev":"rule.fired","rule":"any_use","scope":"room","tick":258}
+{"ev":"narrate","key":"nar.anyuse","lines":["A wildcard rule","catches it."],"rect":[115,28,90,18],"tick":258,"ticks":54,"who":"narrator"}
+{"ev":"state.hash","hash":"a9cf47c5c0479b881eb6c46490ecb6c6b2056e0b3a088246ae5f986d614fba66","tick":259}
+{"ev":"step","n":8,"tick":259}
+{"ev":"state.hash","hash":"a9cf47c5c0479b881eb6c46490ecb6c6b2056e0b3a088246ae5f986d614fba66","tick":313}
+{"ev":"step","n":9,"tick":313}
+{"ev":"input","kind":"interact","target":"hotspot:arena/chest","tick":313,"verb":"use","with":""}
+{"ev":"interaction","target":"hotspot:arena/chest","tick":313,"verb":"use","via":"rule:open_chest"}
+{"ev":"rule.fired","rule":"open_chest","scope":"room","tick":313}
+{"ev":"inv.add","item":"coin","tick":313}
+{"ev":"var.set","new":5,"old":3,"tick":313,"var":"coins"}
+{"award":"first","ev":"score","points":10,"tick":313,"total":10}
+{"ev":"say","key":"say.coins","lines":["I have 5 coins, says","Pip. {braces}"],"rect":[4,69,120,18],"tick":313,"ticks":68,"who":"pip"}
+{"ev":"state.hash","hash":"36bd8c0d572eb1e7f0ef428be7534a56f319b2bbd561b54cf3be1d297f1bb7e8","tick":314}
+{"ev":"step","n":10,"tick":314}
+{"ev":"state.hash","hash":"36bd8c0d572eb1e7f0ef428be7534a56f319b2bbd561b54cf3be1d297f1bb7e8","tick":334}
+{"ev":"step","n":11,"tick":334}
+{"ev":"input","kind":"skip","tick":334}
+{"args":{"ms":500},"ev":"custom","kind":"action","name":"demo.shake","tick":334}
+{"ev":"timer.start","tick":334,"ticks":30,"timer":"later"}
+{"ev":"state.hash","hash":"4dcf3fc7114cb12d06b8491f1ada10d174aa68cf2cea4f6aaa1e1bcd57c5a9bc","tick":335}
+{"ev":"step","n":12,"tick":335}
+{"ev":"state.hash","hash":"f210712be5889393fe9ba7974a557994f08cfb2198e909315696023ab5345ca0","tick":338}
+{"ev":"step","n":13,"tick":338}
+{"ev":"timer.fire","tick":363,"timer":"later"}
+{"ev":"rule.fired","rule":"later","scope":"room","tick":364}
+{"args":{},"ev":"custom","kind":"condition","name":"demo.is_tuesday","tick":364}
+{"ev":"narrate","key":"nar.later","lines":["Not a Tuesday."],"rect":[118,28,84,9],"tick":364,"ticks":45,"who":"narrator"}
+{"ev":"state.hash","hash":"e74d6d769e0b727ad9369f3cad56ad206d7bc4118e1591c4894a0b8901004602","tick":378}
+{"ev":"step","n":14,"tick":378}
+{"ev":"state.hash","hash":"e74d6d769e0b727ad9369f3cad56ad206d7bc4118e1591c4894a0b8901004602","tick":410}
+{"ev":"step","n":15,"tick":410}
+{"ev":"input","kind":"interact","target":"hotspot:arena/chest","tick":410,"verb":"use","with":""}
+{"ev":"interaction","target":"hotspot:arena/chest","tick":410,"verb":"use","via":"rule:any_use"}
+{"ev":"rule.fired","rule":"any_use","scope":"room","tick":410}
+{"ev":"narrate","key":"nar.anyuse","lines":["A wildcard rule","catches it."],"rect":[115,28,90,18],"tick":410,"ticks":54,"who":"narrator"}
+{"ev":"state.hash","hash":"c5d99fa70052c63b8a79a65357914fde4684df465df586ce5131d8f73ff0da80","tick":411}
+{"ev":"step","n":16,"tick":411}
+{"ev":"state.hash","hash":"c5d99fa70052c63b8a79a65357914fde4684df465df586ce5131d8f73ff0da80","tick":465}
+{"ev":"step","n":17,"tick":465}
+{"ev":"input","kind":"interact","target":"hotspot:arena/sign","tick":465,"verb":"use","with":""}
+{"ev":"interaction","target":"hotspot:arena/sign","tick":465,"verb":"use","via":"rule:use_sign"}
+{"ev":"rule.fired","rule":"use_sign","scope":"room","tick":465}
+{"ending":"oops","ev":"ending","kind":"death","tick":465}
+{"ev":"state.hash","hash":"74407b52a45c339b5e3b7e336b8984c6de8ef1c80c2ef5d09a2f53b1bddd6e46","tick":466}
+{"ev":"step","n":18,"tick":466}
+{"ev":"state.hash","hash":"74407b52a45c339b5e3b7e336b8984c6de8ef1c80c2ef5d09a2f53b1bddd6e46","tick":466}
+{"ev":"step","n":19,"tick":466}
+{"ev":"input.ignored","kind":"interact","reason":"ending","tick":466}
+{"ev":"state.hash","hash":"74407b52a45c339b5e3b7e336b8984c6de8ef1c80c2ef5d09a2f53b1bddd6e46","tick":467}
+{"ev":"step","n":20,"tick":467}
+{"ev":"restore","hash":"d6924928baf09f1ddf532cb4f3a0a6f9c27aeeca18301f5080ad3f63e798e0e0","slot":0,"tick":467}
+{"ev":"state.hash","hash":"d6924928baf09f1ddf532cb4f3a0a6f9c27aeeca18301f5080ad3f63e798e0e0","tick":468}
+{"ev":"step","n":21,"tick":468}
+{"ev":"state.hash","hash":"d6924928baf09f1ddf532cb4f3a0a6f9c27aeeca18301f5080ad3f63e798e0e0","tick":468}
+{"ev":"step","n":22,"tick":468}
+{"ev":"input","kind":"interact","target":"room:arena","tick":468,"verb":"look","with":""}
+{"ev":"interaction","target":"room:arena","tick":468,"verb":"look","via":"fallback:game|look"}
+{"ev":"narrate","key":"fb.look","lines":["Nothing to see."],"rect":[115,28,90,9],"tick":468,"ticks":45,"who":"narrator"}
+{"ev":"state.hash","hash":"50ec9d24b72b8c180ad98ffd12e995aee4c6163ff960013990ed7527ebd60481","tick":469}
+{"ev":"step","n":23,"tick":469}
+{"ev":"state.hash","hash":"50ec9d24b72b8c180ad98ffd12e995aee4c6163ff960013990ed7527ebd60481","tick":514}
+{"ev":"step","n":24,"tick":514}
+{"ev":"input.ignored","kind":"retry","reason":"ending","tick":514}
+{"ev":"state.hash","hash":"50ec9d24b72b8c180ad98ffd12e995aee4c6163ff960013990ed7527ebd60481","tick":515}
+{"ev":"step","n":25,"tick":515}
+{"ev":"state.hash","hash":"50ec9d24b72b8c180ad98ffd12e995aee4c6163ff960013990ed7527ebd60481","tick":515}

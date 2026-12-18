@@ -1,0 +1,10 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "hero",
+  "name": "char.hero.name.t1",
+  "isPlayer": true,
+  "speechColor": "#ffffff",
+  "height": 40,
+  "walkSpeed": 60,
+  "polygonHalfWidth": 10
+}

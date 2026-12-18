@@ -1,0 +1,223 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "garden",
+  "name": "room.garden.name",
+  "background": "bg_garden",
+  "width": 480,
+  "firstEnterMarker": "from_kitchen",
+  "walkable": [
+    {
+      "id": "lawn",
+      "polygon": [[20, 125], [460, 125], [460, 190], [20, 190]]
+    }
+  ],
+  "walkbehinds": [
+    {
+      "id": "tree",
+      "polygon": [[200, 60], [240, 60], [240, 130], [200, 130]],
+      "baseline": 130
+    }
+  ],
+  "scaling": [[120, 70], [190, 110]],
+  "markers": [
+    {
+      "id": "from_kitchen",
+      "at": [40, 150],
+      "dir": "e"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "duchess",
+      "name": "hotspot.duchess.name",
+      "polygon": [[300, 100], [350, 100], [350, 140], [300, 140]],
+      "walkTo": [285, 150],
+      "responses": {
+        "look": "hotspot.duchess.look"
+      }
+    },
+    {
+      "id": "trousers",
+      "name": "hotspot.trousers.name",
+      "polygon": [[335, 125], [355, 125], [355, 140], [335, 140]],
+      "walkTo": [330, 150],
+      "responses": {
+        "look": "hotspot.trousers.look"
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "duchess",
+      "at": [325, 140],
+      "state": "awake",
+      "states": {
+        "awake": {
+          "asset": "dog_awake"
+        },
+        "asleep": {
+          "asset": "dog_asleep"
+        }
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "puddle",
+      "polygon": [[100, 160], [140, 160], [140, 180], [100, 180]]
+    }
+  ],
+  "exits": [
+    {
+      "id": "kitchen_door",
+      "name": "exit.kitchen_door.name",
+      "polygon": [[2, 70], [22, 70], [22, 128], [2, 128]],
+      "toRoom": "kitchen",
+      "toMarker": "from_garden",
+      "walkTo": [28, 140]
+    }
+  ],
+  "rules": [
+    {
+      "id": "garden_enter",
+      "on": {
+        "type": "room.enter"
+      },
+      "do": [
+        {
+          "do": "random",
+          "var": "bark",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "do": "if",
+          "when": {
+            "var": "bark",
+            "op": "==",
+            "value": 1
+          },
+          "then": [
+            {
+              "do": "narrate",
+              "text": "garden.bark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "puddle",
+      "on": {
+        "type": "region.enter",
+        "region": "puddle",
+        "who": "dolly"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "garden.puddle"
+        }
+      ]
+    },
+    {
+      "id": "feed_soaked",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "hotspot:duchess",
+        "with": "item:sausage"
+      },
+      "when": {
+        "var": "sausage_soaked",
+        "op": "==",
+        "value": true
+      },
+      "once": true,
+      "do": [
+        {
+          "do": "narrate",
+          "text": "garden.feed"
+        },
+        {
+          "do": "setProp",
+          "target": "prop:duchess",
+          "state": "asleep"
+        },
+        {
+          "do": "set",
+          "var": "dog_asleep",
+          "value": true
+        },
+        {
+          "do": "removeItem",
+          "item": "sausage"
+        },
+        {
+          "do": "award",
+          "award": "dog_asleep"
+        }
+      ]
+    },
+    {
+      "id": "feed_plain",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "hotspot:duchess",
+        "with": "item:sausage"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "garden.growl"
+        }
+      ]
+    },
+    {
+      "id": "take_trousers_safe",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:trousers"
+      },
+      "when": {
+        "var": "dog_asleep",
+        "op": "==",
+        "value": true
+      },
+      "do": [
+        {
+          "do": "giveItem",
+          "item": "trousers"
+        },
+        {
+          "do": "disableHotspot",
+          "target": "hotspot:trousers"
+        },
+        {
+          "do": "narrate",
+          "text": "garden.trousers"
+        }
+      ]
+    },
+    {
+      "id": "take_trousers_deadly",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:trousers"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "garden.maul"
+        },
+        {
+          "do": "die",
+          "ending": "dog_maul"
+        }
+      ]
+    }
+  ]
+}

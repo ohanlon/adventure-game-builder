@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/rules.schema.json",
+  "title": "Global rules (rules/*.rules.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "rules"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "rules": {
+      "$ref": "common.schema.json#/$defs/rules"
+    }
+  },
+  "additionalProperties": false
+}

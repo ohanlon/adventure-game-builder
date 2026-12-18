@@ -1,0 +1,9 @@
+{
+  "name": "QuipQuest.Editor",
+  "rootNamespace": "QuipQuest.Unity.Editor",
+  "references": ["QuipQuest.Core", "QuipQuest.Player"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "autoReferenced": false,
+  "noEngineReferences": false
+}

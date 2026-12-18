@@ -1,0 +1,45 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "side",
+  "name": "room.side",
+  "background": "bg",
+  "walkable": [
+    {
+      "id": "floor",
+      "polygon": [[20, 100], [300, 100], [300, 190], [20, 190]]
+    }
+  ],
+  "markers": [
+    {
+      "id": "in",
+      "at": [60, 150],
+      "dir": "e"
+    }
+  ],
+  "firstEnterMarker": "in",
+  "exits": [
+    {
+      "id": "back",
+      "name": "ex.back",
+      "polygon": [[2, 100], [18, 100], [18, 140], [2, 140]],
+      "toRoom": "arena",
+      "toMarker": "far",
+      "walkTo": [30, 140],
+      "transition": "fade"
+    }
+  ],
+  "rules": [
+    {
+      "id": "side_first",
+      "on": {
+        "type": "room.firstEnter"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "nar.side"
+        }
+      ]
+    }
+  ]
+}

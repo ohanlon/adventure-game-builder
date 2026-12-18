@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/common.schema.json",
+  "title": "Shared definitions",
+  "description": "Types reused by every file. All numbers in game data are integers.",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$" },
+    "textKey": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$", "maxLength": 96 },
+    "note": { "type": "string", "description": "Author comment. Ignored by runtimes. Substitute for JSON's lack of comments." },
+    "point": {
+      "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2,
+      "description": "[x, y] in room pixels. Origin top-left, y down."
+    },
+    "polygon": {
+      "type": "array", "items": { "$ref": "#/$defs/point" }, "minItems": 3,
+      "description": "Simple polygon, vertices in order, either winding. Edges and vertices are inside the polygon (boundary inclusive)."
+    },
+    "direction": { "enum": ["n", "ne", "e", "se", "s", "sw", "w", "nw"] },
+    "literal": { "type": ["boolean", "integer", "string"] },
+
+    "ref": {
+      "type": "string",
+      "description": "Typed reference 'kind:id' or, for room-scoped things, 'kind:room/id' ('kind:id' alone means the current room).",
+      "pattern": "^(item|char|dialogue|verb|ending|award|asset|timer|room|var):[a-z][a-z0-9_]*$|^(hotspot|prop|exit|region|marker|walkable|walkbehind):([a-z][a-z0-9_]*/)?[a-z][a-z0-9_]*$"
+    },
+    "valueSource": {
+      "description": "Where a value comes from.",
+      "oneOf": [
+        { "$ref": "#/$defs/literal" },
+        { "type": "object", "required": ["var"], "properties": { "var": { "$ref": "#/$defs/id" } }, "additionalProperties": false }
+      ]
+    },
+
+    "condition": {
+      "oneOf": [
+        { "type": "object", "required": ["all"], "properties": { "all": { "type": "array", "items": { "$ref": "#/$defs/condition" } } }, "additionalProperties": false },
+        { "type": "object", "required": ["any"], "properties": { "any": { "type": "array", "items": { "$ref": "#/$defs/condition" } } }, "additionalProperties": false },
+        { "type": "object", "required": ["not"], "properties": { "not": { "$ref": "#/$defs/condition" } }, "additionalProperties": false },
+        { "type": "object", "required": ["var", "op", "value"],
+          "properties": {
+            "var": { "$ref": "#/$defs/id" },
+            "op": { "enum": ["==", "!=", "<", "<=", ">", ">="] },
+            "value": { "$ref": "#/$defs/valueSource" }
+          }, "additionalProperties": false },
+        { "type": "object", "required": ["has"], "properties": { "has": { "$ref": "#/$defs/id", "description": "Item id in the player's inventory." } }, "additionalProperties": false },
+        { "type": "object", "required": ["inRoom"], "properties": { "inRoom": { "$ref": "#/$defs/id" } }, "additionalProperties": false },
+        { "type": "object", "required": ["visited"], "properties": { "visited": { "$ref": "#/$defs/id" } }, "additionalProperties": false },
+        { "type": "object", "required": ["awarded"], "properties": { "awarded": { "$ref": "#/$defs/id" } }, "additionalProperties": false },
+        { "type": "object", "required": ["fired"], "properties": { "fired": { "$ref": "#/$defs/id", "description": "Rule id that has run at least once." } }, "additionalProperties": false },
+        { "type": "object", "required": ["chosen"],
+          "properties": { "chosen": { "type": "object", "required": ["dialogue", "node", "option"],
+            "properties": { "dialogue": { "$ref": "#/$defs/id" }, "node": { "$ref": "#/$defs/id" }, "option": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+          "additionalProperties": false },
+        { "type": "object", "required": ["charIn"],
+          "properties": { "charIn": { "type": "object", "required": ["char", "room"],
+            "properties": { "char": { "$ref": "#/$defs/id" }, "room": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+          "additionalProperties": false },
+        { "type": "object", "required": ["custom"],
+          "properties": { "custom": { "type": "object", "required": ["name"],
+            "properties": { "name": { "type": "string" }, "args": { "type": "object" } }, "additionalProperties": false } },
+          "additionalProperties": false }
+      ]
+    },
+
+    "speaker": { "type": "string", "description": "Character id, or the literal 'narrator'.", "pattern": "^[a-z][a-z0-9_]{0,47}$" },
+    "walkTarget": {
+      "oneOf": [
+        { "type": "object", "required": ["marker"], "properties": { "marker": { "$ref": "#/$defs/id" } }, "additionalProperties": false },
+        { "type": "object", "required": ["at"], "properties": { "at": { "$ref": "#/$defs/point" } }, "additionalProperties": false },
+        { "type": "object", "required": ["hotspot"], "properties": { "hotspot": { "$ref": "#/$defs/id" } }, "additionalProperties": false }
+      ]
+    },
+
+    "action": {
+      "type": "object",
+      "required": ["do"],
+      "description": "One action. 'do' names the action; see runtime-spec section 7 for semantics. Blocking actions suspend the running sequence.",
+      "properties": {
+        "do": { "enum": [
+          "say", "narrate", "wait", "if", "set", "add", "random",
+          "giveItem", "removeItem", "award", "gotoRoom",
+          "walk", "face", "place", "animate", "setVisible",
+          "enableHotspot", "disableHotspot", "setProp", "enableExit", "disableExit",
+          "startDialogue", "playSound", "playMusic", "stopMusic",
+          "startTimer", "cancelTimer", "lockInput", "unlockInput", "fade",
+          "checkpoint", "die", "endGame", "custom"
+        ] },
+        "note": { "$ref": "#/$defs/note" }
+      },
+      "allOf": [
+        { "if": { "properties": { "do": { "const": "say" } } }, "then": { "required": ["who", "text"],
+            "properties": { "do": {}, "note": {}, "who": { "$ref": "#/$defs/speaker" }, "text": { "$ref": "#/$defs/textKey" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "narrate" } } }, "then": { "required": ["text"],
+            "properties": { "do": {}, "note": {}, "text": { "$ref": "#/$defs/textKey" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "wait" } } }, "then": { "required": ["ms"],
+            "properties": { "do": {}, "note": {}, "ms": { "type": "integer", "minimum": 0, "maximum": 600000 } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "if" } } }, "then": { "required": ["when", "then"],
+            "properties": { "do": {}, "note": {}, "when": { "$ref": "#/$defs/condition" },
+              "then": { "type": "array", "items": { "$ref": "#/$defs/action" } },
+              "else": { "type": "array", "items": { "$ref": "#/$defs/action" } } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "set" } } }, "then": { "required": ["var", "value"],
+            "properties": { "do": {}, "note": {}, "var": { "$ref": "#/$defs/id" }, "value": { "$ref": "#/$defs/valueSource" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "add" } } }, "then": { "required": ["var", "amount"],
+            "properties": { "do": {}, "note": {}, "var": { "$ref": "#/$defs/id" }, "amount": { "type": "integer" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "random" } } }, "then": { "required": ["var", "min", "max"],
+            "properties": { "do": {}, "note": {}, "var": { "$ref": "#/$defs/id" }, "min": { "type": "integer" }, "max": { "type": "integer" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "enum": ["giveItem", "removeItem"] } } }, "then": { "required": ["item"],
+            "properties": { "do": {}, "note": {}, "item": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "award" } } }, "then": { "required": ["award"],
+            "properties": { "do": {}, "note": {}, "award": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "gotoRoom" } } }, "then": { "required": ["room"],
+            "properties": { "do": {}, "note": {}, "room": { "$ref": "#/$defs/id" }, "marker": { "$ref": "#/$defs/id" },
+              "transition": { "enum": ["cut", "fade", "wipe_left", "wipe_right", "dissolve"] } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "walk" } } }, "then": { "required": ["who", "to"],
+            "properties": { "do": {}, "note": {}, "who": { "$ref": "#/$defs/id" }, "to": { "$ref": "#/$defs/walkTarget" }, "wait": { "type": "boolean", "default": true } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "face" } } }, "then": { "required": ["who", "dir"],
+            "properties": { "do": {}, "note": {}, "who": { "$ref": "#/$defs/id" }, "dir": { "$ref": "#/$defs/direction" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "place" } } }, "then": { "required": ["who", "room"],
+            "properties": { "do": {}, "note": {}, "who": { "$ref": "#/$defs/id" }, "room": { "$ref": "#/$defs/id" },
+              "at": { "$ref": "#/$defs/point" }, "marker": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "animate" } } }, "then": { "required": ["who", "anim"],
+            "properties": { "do": {}, "note": {}, "who": { "$ref": "#/$defs/id" }, "anim": { "$ref": "#/$defs/id" }, "wait": { "type": "boolean", "default": true } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "setVisible" } } }, "then": { "required": ["target", "visible"],
+            "properties": { "do": {}, "note": {}, "target": { "$ref": "#/$defs/ref" }, "visible": { "type": "boolean" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "enum": ["enableHotspot", "disableHotspot", "enableExit", "disableExit"] } } }, "then": { "required": ["target"],
+            "properties": { "do": {}, "note": {}, "target": { "$ref": "#/$defs/ref" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "setProp" } } }, "then": { "required": ["target", "state"],
+            "properties": { "do": {}, "note": {}, "target": { "$ref": "#/$defs/ref" }, "state": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "startDialogue" } } }, "then": { "required": ["dialogue"],
+            "properties": { "do": {}, "note": {}, "dialogue": { "$ref": "#/$defs/id" }, "node": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "enum": ["playSound", "playMusic"] } } }, "then": { "required": ["asset"],
+            "properties": { "do": {}, "note": {}, "asset": { "$ref": "#/$defs/id" }, "loop": { "type": "boolean" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "enum": ["stopMusic", "lockInput", "unlockInput", "checkpoint"] } } }, "then": {
+            "properties": { "do": {}, "note": {} }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "startTimer" } } }, "then": { "required": ["timer", "ms"],
+            "properties": { "do": {}, "note": {}, "timer": { "$ref": "#/$defs/id" }, "ms": { "type": "integer", "minimum": 0 } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "cancelTimer" } } }, "then": { "required": ["timer"],
+            "properties": { "do": {}, "note": {}, "timer": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "fade" } } }, "then": { "required": ["to"],
+            "properties": { "do": {}, "note": {}, "to": { "enum": ["black", "clear"] }, "ms": { "type": "integer", "minimum": 0 } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "enum": ["die", "endGame"] } } }, "then": { "required": ["ending"],
+            "properties": { "do": {}, "note": {}, "ending": { "$ref": "#/$defs/id" } }, "additionalProperties": false } },
+        { "if": { "properties": { "do": { "const": "custom" } } }, "then": { "required": ["name"],
+            "properties": { "do": {}, "note": {}, "name": { "type": "string", "pattern": "^[a-z][a-z0-9_.]*$" }, "args": { "type": "object" } }, "additionalProperties": false } }
+      ]
+    },
+    "actions": { "type": "array", "items": { "$ref": "#/$defs/action" } },
+
+    "event": {
+      "oneOf": [
+        { "type": "object", "required": ["type", "verb", "target"],
+          "properties": {
+            "type": { "const": "interact" },
+            "verb": { "type": "string", "description": "Verb id, or '*' for any." },
+            "target": { "type": "string", "description": "A ref (item:x, hotspot:x, char:x, prop:x, exit:x) or '*'." },
+            "with": { "type": "string", "description": "Optional second object: item ref, or '*' for any." }
+          }, "additionalProperties": false },
+        { "type": "object", "required": ["type"], "properties": { "type": { "enum": ["game.start", "room.enter", "room.firstEnter", "room.exit"] } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "region"], "properties": { "type": { "enum": ["region.enter", "region.leave"] }, "region": { "$ref": "#/$defs/id" }, "who": { "$ref": "#/$defs/id" } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "timer"], "properties": { "type": { "const": "timer" }, "timer": { "$ref": "#/$defs/id" } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "dialogue"], "properties": { "type": { "const": "dialogue.end" }, "dialogue": { "$ref": "#/$defs/id" } }, "additionalProperties": false }
+      ]
+    },
+
+    "rule": {
+      "type": "object",
+      "required": ["id", "on", "do"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "note": { "$ref": "#/$defs/note" },
+        "on": { "$ref": "#/$defs/event" },
+        "when": { "$ref": "#/$defs/condition" },
+        "do": { "$ref": "#/$defs/actions" },
+        "once": { "type": "boolean", "default": false, "description": "If true the rule is skipped after it has run once." },
+        "fallthrough": { "type": "boolean", "default": false, "description": "If true, matching continues to the next rule after this one's actions are queued." }
+      },
+      "additionalProperties": false
+    },
+    "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } }
+  }
+}

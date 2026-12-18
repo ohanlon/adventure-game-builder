@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1.0.0",
+  "note": "Locked-exit message, insult branch hides flattery, spare key appears in the library with no points.",
+  "steps": [
+    {"untilIdle": 1500},
+    {"interact": {"verb": "walk", "target": "exit:hall/cellar_door"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "talk", "target": "char:lady"}},
+    {"untilIdle": 1500},
+    {"chooseOption": 2},
+    {"untilIdle": 1500},
+    {"chooseOption": 1},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "walk", "target": "exit:hall/library_door"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "take", "target": "hotspot:library/spare_key"}},
+    {"untilIdle": 1500},
+    {"interact": {"verb": "walk", "target": "exit:library/hall_door"}},
+    {"untilIdle": 1500}
+  ]
+}

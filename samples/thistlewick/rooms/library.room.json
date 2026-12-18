@@ -1,0 +1,76 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "library",
+  "name": "room.library.name",
+  "background": "bg_library",
+  "firstEnterMarker": "from_hall",
+  "walkable": [
+    {
+      "id": "floor",
+      "polygon": [[20, 125], [300, 125], [300, 190], [20, 190]]
+    }
+  ],
+  "scaling": [[120, 70], [190, 110]],
+  "markers": [
+    {
+      "id": "from_hall",
+      "at": [284, 150],
+      "dir": "w"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "bookshelf",
+      "name": "hotspot.bookshelf.name",
+      "polygon": [[40, 40], [140, 40], [140, 110], [40, 110]],
+      "walkTo": [90, 126],
+      "responses": {
+        "look": "hotspot.bookshelf.look"
+      }
+    },
+    {
+      "id": "spare_key",
+      "name": "hotspot.spare_key.name",
+      "polygon": [[230, 150], [250, 150], [250, 165], [230, 165]],
+      "enabled": false,
+      "walkTo": [240, 170],
+      "responses": {
+        "look": "hotspot.spare_key.look"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "id": "hall_door",
+      "name": "exit.hall_door.name",
+      "polygon": [[298, 70], [318, 70], [318, 128], [298, 128]],
+      "toRoom": "hall",
+      "toMarker": "from_library",
+      "walkTo": [292, 140]
+    }
+  ],
+  "rules": [
+    {
+      "id": "take_spare_key",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:spare_key"
+      },
+      "do": [
+        {
+          "do": "giveItem",
+          "item": "cellar_key"
+        },
+        {
+          "do": "disableHotspot",
+          "target": "hotspot:spare_key"
+        },
+        {
+          "do": "narrate",
+          "text": "library.key"
+        }
+      ]
+    }
+  ]
+}

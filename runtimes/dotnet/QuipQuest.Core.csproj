@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The core has one source of truth: the Unity package. This project compiles the same files with plain .NET
+       so the conformance suite can run without Unity. Target netstandard2.1 = what Unity 2021.3+ accepts. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>QuipQuest</RootNamespace>
+    <AssemblyName>QuipQuest.Core</AssemblyName>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\unity\com.quipquest.runtime\Runtime\Core\*.cs" />
+  </ItemGroup>
+</Project>

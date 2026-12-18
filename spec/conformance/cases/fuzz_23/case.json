@@ -1,0 +1,4 @@
+{
+  "project": "samples/thistlewick",
+  "note": "Randomised inputs (seed 1, case 23); expected trace from the reference core, reproduced by every other core."
+}

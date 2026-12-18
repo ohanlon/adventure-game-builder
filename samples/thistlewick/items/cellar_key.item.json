@@ -1,0 +1,9 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "cellar_key",
+  "name": "item.cellar_key.name",
+  "icon": "icon_cellar_key",
+  "responses": {
+    "look": "item.cellar_key.look"
+  }
+}

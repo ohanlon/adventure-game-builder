@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/room.schema.json",
+  "title": "Room (rooms/<id>.room.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "id",
+    "name",
+    "background",
+    "walkable"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/textKey"
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/note"
+    },
+    "background": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Room width in pixels; may exceed screen width (scrolling). Default: screen width."
+    },
+    "music": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "firstEnterMarker": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "walkable": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "polygon"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "polygon": {
+            "$ref": "common.schema.json#/$defs/polygon"
+          },
+          "holes": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/polygon"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "walkbehinds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "polygon",
+          "baseline"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "polygon": {
+            "$ref": "common.schema.json#/$defs/polygon"
+          },
+          "baseline": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scaling": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Bands: [y, percent] pairs sorted by y; linear interpolation, clamped.",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "dir": {
+            "$ref": "common.schema.json#/$defs/direction"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "hotspots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "polygon"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/textKey"
+          },
+          "polygon": {
+            "$ref": "common.schema.json#/$defs/polygon"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "walkTo": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "reach": {
+            "enum": [
+              "walk",
+              "none"
+            ],
+            "default": "walk"
+          },
+          "faceDir": {
+            "$ref": "common.schema.json#/$defs/direction"
+          },
+          "responses": {
+            "type": "object",
+            "description": "verb id -> text key said by the narrator when no rule handles it.",
+            "additionalProperties": {
+              "$ref": "common.schema.json#/$defs/textKey"
+            }
+          },
+          "fallbacks": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/textKey"
+              }
+            }
+          },
+          "note": {
+            "$ref": "common.schema.json#/$defs/note"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Extra words or phrases the text parser accepts for this thing (phase 4)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "states",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "baseline": {
+            "type": "integer"
+          },
+          "visible": {
+            "type": "boolean",
+            "default": true
+          },
+          "state": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "states": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "asset"
+              ],
+              "properties": {
+                "asset": {
+                  "$ref": "common.schema.json#/$defs/id"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "$ref": "common.schema.json#/$defs/note"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "exits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "polygon",
+          "toRoom"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "$ref": "common.schema.json#/$defs/textKey"
+          },
+          "polygon": {
+            "$ref": "common.schema.json#/$defs/polygon"
+          },
+          "toRoom": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "toMarker": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "walkTo": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "when": {
+            "$ref": "common.schema.json#/$defs/condition"
+          },
+          "lockedText": {
+            "$ref": "common.schema.json#/$defs/textKey"
+          },
+          "transition": {
+            "enum": [
+              "cut",
+              "fade",
+              "wipe_left",
+              "wipe_right",
+              "dissolve"
+            ],
+            "default": "cut"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Extra words or phrases the text parser accepts for this thing (phase 4)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "polygon"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "polygon": {
+            "$ref": "common.schema.json#/$defs/polygon"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "characters": {
+      "type": "array",
+      "description": "Initial placement of non-player characters in this room.",
+      "items": {
+        "type": "object",
+        "required": [
+          "char",
+          "at"
+        ],
+        "properties": {
+          "char": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "dir": {
+            "$ref": "common.schema.json#/$defs/direction"
+          },
+          "visible": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fallbacks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "common.schema.json#/$defs/textKey"
+        }
+      }
+    },
+    "rules": {
+      "$ref": "common.schema.json#/$defs/rules"
+    }
+  },
+  "additionalProperties": false
+}

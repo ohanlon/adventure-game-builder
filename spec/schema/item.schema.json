@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/item.schema.json",
+  "title": "Item (items/<id>.item.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "id",
+    "name",
+    "icon"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/textKey"
+    },
+    "icon": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/note"
+    },
+    "responses": {
+      "type": "object",
+      "description": "verb id -> text key, e.g. look.",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/textKey"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra words or phrases the text parser accepts for this thing (phase 4)."
+    }
+  },
+  "additionalProperties": false
+}

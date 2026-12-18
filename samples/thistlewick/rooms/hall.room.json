@@ -1,0 +1,231 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "hall",
+  "name": "room.hall.name",
+  "background": "bg_hall",
+  "music": "mus_manor",
+  "firstEnterMarker": "start",
+  "walkable": [
+    {
+      "id": "floor",
+      "polygon": [[20, 120], [300, 120], [300, 190], [20, 190]],
+      "holes": [[[150, 140], [170, 140], [170, 155], [150, 155]]]
+    }
+  ],
+  "walkbehinds": [
+    {
+      "id": "sofa",
+      "polygon": [[40, 100], [100, 100], [100, 128], [40, 128]],
+      "baseline": 128
+    }
+  ],
+  "scaling": [[120, 70], [190, 110]],
+  "markers": [
+    {
+      "id": "start",
+      "at": [160, 170],
+      "dir": "n"
+    },
+    {
+      "id": "from_library",
+      "at": [36, 150],
+      "dir": "e"
+    },
+    {
+      "id": "from_kitchen",
+      "at": [284, 150],
+      "dir": "w"
+    },
+    {
+      "id": "from_cellar",
+      "at": [220, 128],
+      "dir": "s"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "portrait",
+      "name": "hotspot.portrait.name",
+      "polygon": [[120, 40], [160, 40], [160, 90], [120, 90]],
+      "faceDir": "n",
+      "walkTo": [140, 122],
+      "responses": {
+        "look": "hotspot.portrait.look"
+      }
+    },
+    {
+      "id": "duster",
+      "name": "hotspot.duster.name",
+      "polygon": [[60, 95], [90, 95], [90, 115], [60, 115]],
+      "faceDir": "n",
+      "walkTo": [75, 126],
+      "responses": {
+        "look": "hotspot.duster.look"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "id": "library_door",
+      "name": "exit.library_door.name",
+      "polygon": [[2, 70], [22, 70], [22, 128], [2, 128]],
+      "toRoom": "library",
+      "toMarker": "from_hall",
+      "walkTo": [28, 140]
+    },
+    {
+      "id": "kitchen_door",
+      "name": "exit.kitchen_door.name",
+      "polygon": [[298, 70], [318, 70], [318, 128], [298, 128]],
+      "toRoom": "kitchen",
+      "toMarker": "from_hall",
+      "walkTo": [292, 140]
+    },
+    {
+      "id": "cellar_door",
+      "name": "exit.cellar_door.name",
+      "polygon": [[200, 45], [240, 45], [240, 118], [200, 118]],
+      "toRoom": "cellar",
+      "toMarker": "from_hall",
+      "walkTo": [220, 124],
+      "when": {
+        "var": "cellar_unlocked",
+        "op": "==",
+        "value": true
+      },
+      "lockedText": "room.hall.cellar_locked"
+    }
+  ],
+  "rules": [
+    {
+      "id": "hall_intro",
+      "on": {
+        "type": "room.firstEnter"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "hall.intro"
+        }
+      ]
+    },
+    {
+      "id": "dust_portrait",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "hotspot:portrait",
+        "with": "item:duster"
+      },
+      "once": true,
+      "do": [
+        {
+          "do": "narrate",
+          "text": "hall.dust"
+        },
+        {
+          "do": "giveItem",
+          "item": "note"
+        },
+        {
+          "do": "award",
+          "award": "note_found"
+        }
+      ]
+    },
+    {
+      "id": "take_duster",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:duster"
+      },
+      "do": [
+        {
+          "do": "giveItem",
+          "item": "duster"
+        },
+        {
+          "do": "disableHotspot",
+          "target": "hotspot:duster"
+        },
+        {
+          "do": "narrate",
+          "text": "hall.take_duster"
+        }
+      ]
+    },
+    {
+      "id": "talk_lady",
+      "on": {
+        "type": "interact",
+        "verb": "talk",
+        "target": "char:lady"
+      },
+      "do": [
+        {
+          "do": "startDialogue",
+          "dialogue": "lady_chat"
+        }
+      ]
+    },
+    {
+      "id": "unlock_cellar",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "exit:cellar_door",
+        "with": "item:cellar_key"
+      },
+      "when": {
+        "var": "cellar_unlocked",
+        "op": "==",
+        "value": false
+      },
+      "do": [
+        {
+          "do": "set",
+          "var": "cellar_unlocked",
+          "value": true
+        },
+        {
+          "do": "narrate",
+          "text": "hall.unlock"
+        }
+      ]
+    },
+    {
+      "id": "give_trousers",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "char:lady",
+        "with": "item:trousers"
+      },
+      "do": [
+        {
+          "do": "say",
+          "who": "lady",
+          "text": "hall.lady.thanks"
+        },
+        {
+          "do": "removeItem",
+          "item": "trousers"
+        },
+        {
+          "do": "award",
+          "award": "trousers_returned"
+        },
+        {
+          "do": "say",
+          "who": "dolly",
+          "text": "hall.dolly.thanks"
+        },
+        {
+          "do": "endGame",
+          "ending": "win_trousers"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="Adventure Game Builder (dev)"
+run/main_scene="res://addons/quipquest/runtime/player.tscn"
+config/features=PackedStringArray("4.6")
+
+[display]
+window/size/viewport_width=320
+window/size/viewport_height=200
+window/size/window_width_override=960
+window/size/window_height_override=600
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[rendering]
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+
+[quipquest]
+
+game_path="res://samples/thistlewick"

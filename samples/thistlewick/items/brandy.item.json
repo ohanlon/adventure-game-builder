@@ -1,0 +1,9 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "brandy",
+  "name": "item.brandy.name",
+  "icon": "icon_brandy",
+  "responses": {
+    "look": "item.brandy.look"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "formatVersion": "1.0.0",
+  "endings": [
+    {
+      "id": "win_trousers",
+      "kind": "win",
+      "title": "ending.win.title",
+      "text": "ending.win.text",
+      "image": "end_win",
+      "retry": false
+    },
+    {
+      "id": "dog_maul",
+      "kind": "death",
+      "title": "ending.maul.title",
+      "text": "ending.maul.text",
+      "image": "end_dog"
+    },
+    {
+      "id": "lamp_oil",
+      "kind": "death",
+      "title": "ending.oil.title",
+      "text": "ending.oil.text",
+      "image": "end_oil"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "trousers",
+  "name": "item.trousers.name",
+  "icon": "icon_trousers",
+  "responses": {
+    "look": "item.trousers.look"
+  }
+}

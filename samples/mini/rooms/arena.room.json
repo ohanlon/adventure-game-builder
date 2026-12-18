@@ -1,0 +1,204 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "arena",
+  "name": "room.arena",
+  "background": "bg",
+  "firstEnterMarker": "start",
+  "walkable": [
+    {
+      "id": "big",
+      "polygon": [[20, 100], [200, 100], [200, 190], [20, 190]],
+      "holes": [[[80, 120], [140, 120], [140, 170], [80, 170]]]
+    },
+    {
+      "id": "bridge",
+      "polygon": [[200, 140], [300, 140], [300, 160], [200, 160]]
+    }
+  ],
+  "walkbehinds": [
+    {
+      "id": "wall",
+      "polygon": [[150, 80], [190, 80], [190, 140], [150, 140]],
+      "baseline": 140
+    }
+  ],
+  "scaling": [[100, 60], [190, 100]],
+  "markers": [
+    {
+      "id": "start",
+      "at": [40, 110],
+      "dir": "s"
+    },
+    {
+      "id": "far",
+      "at": [290, 150],
+      "dir": "e"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "sign",
+      "name": "hs.sign",
+      "polygon": [[30, 60], [60, 60], [60, 90], [30, 90]],
+      "walkTo": [45, 105],
+      "responses": {
+        "look": "hs.sign.look"
+      }
+    },
+    {
+      "id": "chest",
+      "name": "hs.chest",
+      "polygon": [[250, 120], [280, 120], [280, 140], [250, 140]],
+      "walkTo": [265, 150]
+    }
+  ],
+  "regions": [
+    {
+      "id": "mat",
+      "polygon": [[210, 140], [240, 140], [240, 160], [210, 160]]
+    }
+  ],
+  "exits": [
+    {
+      "id": "to_side",
+      "name": "ex.side",
+      "polygon": [[290, 100], [318, 100], [318, 140], [290, 140]],
+      "toRoom": "side",
+      "walkTo": [290, 150]
+    }
+  ],
+  "rules": [
+    {
+      "id": "open_chest",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "hotspot:chest"
+      },
+      "once": true,
+      "do": [
+        {
+          "do": "giveItem",
+          "item": "coin"
+        },
+        {
+          "do": "add",
+          "var": "coins",
+          "amount": 2
+        },
+        {
+          "do": "award",
+          "award": "first"
+        },
+        {
+          "do": "say",
+          "who": "pip",
+          "text": "say.coins"
+        },
+        {
+          "do": "custom",
+          "name": "demo.shake",
+          "args": {
+            "ms": 500
+          }
+        },
+        {
+          "do": "startTimer",
+          "timer": "later",
+          "ms": 1000
+        },
+        {
+          "do": "wait",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "on": {
+        "type": "timer",
+        "timer": "later"
+      },
+      "do": [
+        {
+          "do": "if",
+          "when": {
+            "custom": {
+              "name": "demo.is_tuesday"
+            }
+          },
+          "then": [
+            {
+              "do": "set",
+              "var": "flag",
+              "value": true
+            }
+          ],
+          "else": [
+            {
+              "do": "narrate",
+              "text": "nar.later"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mat_enter",
+      "on": {
+        "type": "region.enter",
+        "region": "mat"
+      },
+      "do": [
+        {
+          "do": "set",
+          "var": "flag",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "mat_leave",
+      "on": {
+        "type": "region.leave",
+        "region": "mat"
+      },
+      "do": [
+        {
+          "do": "set",
+          "var": "flag",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "any_use",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "*"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "nar.anyuse"
+        }
+      ],
+      "fallthrough": true
+    },
+    {
+      "id": "use_sign",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "hotspot:sign"
+      },
+      "do": [
+        {
+          "do": "die",
+          "ending": "oops"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "kitchen",
+  "name": "room.kitchen.name",
+  "background": "bg_kitchen",
+  "firstEnterMarker": "from_hall",
+  "walkable": [
+    {
+      "id": "floor",
+      "polygon": [[20, 125], [300, 125], [300, 190], [20, 190]]
+    }
+  ],
+  "scaling": [[120, 70], [190, 110]],
+  "markers": [
+    {
+      "id": "from_hall",
+      "at": [36, 150],
+      "dir": "e"
+    },
+    {
+      "id": "from_garden",
+      "at": [284, 150],
+      "dir": "w"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "sausages",
+      "name": "hotspot.sausages.name",
+      "polygon": [[200, 60], [240, 60], [240, 90], [200, 90]],
+      "walkTo": [220, 125],
+      "responses": {
+        "look": "hotspot.sausages.look"
+      }
+    },
+    {
+      "id": "stove",
+      "name": "hotspot.stove.name",
+      "polygon": [[60, 50], [110, 50], [110, 100], [60, 100]],
+      "walkTo": [85, 125],
+      "responses": {
+        "look": "hotspot.stove.look"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "id": "hall_door",
+      "name": "exit.hall_door.name",
+      "polygon": [[2, 70], [22, 70], [22, 128], [2, 128]],
+      "toRoom": "hall",
+      "toMarker": "from_kitchen",
+      "walkTo": [28, 140]
+    },
+    {
+      "id": "garden_door",
+      "name": "exit.garden_door.name",
+      "polygon": [[298, 70], [318, 70], [318, 128], [298, 128]],
+      "toRoom": "garden",
+      "toMarker": "from_kitchen",
+      "walkTo": [292, 140]
+    }
+  ],
+  "rules": [
+    {
+      "id": "give_note_cook",
+      "on": {
+        "type": "interact",
+        "verb": "use",
+        "target": "char:cook",
+        "with": "item:note"
+      },
+      "once": true,
+      "do": [
+        {
+          "do": "say",
+          "who": "cook",
+          "text": "kitchen.cook.blush"
+        },
+        {
+          "do": "removeItem",
+          "item": "note"
+        },
+        {
+          "do": "set",
+          "var": "cook_away",
+          "value": true
+        },
+        {
+          "do": "setVisible",
+          "target": "char:cook",
+          "visible": false
+        },
+        {
+          "do": "award",
+          "award": "cook_gone"
+        },
+        {
+          "do": "startTimer",
+          "timer": "snore",
+          "ms": 4000
+        }
+      ]
+    },
+    {
+      "id": "snore",
+      "on": {
+        "type": "timer",
+        "timer": "snore"
+      },
+      "do": [
+        {
+          "do": "narrate",
+          "text": "kitchen.snore"
+        }
+      ]
+    },
+    {
+      "id": "talk_cook",
+      "on": {
+        "type": "interact",
+        "verb": "talk",
+        "target": "char:cook"
+      },
+      "do": [
+        {
+          "do": "say",
+          "who": "cook",
+          "text": "kitchen.cook.talk"
+        }
+      ]
+    },
+    {
+      "id": "take_sausage",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:sausages"
+      },
+      "when": {
+        "var": "cook_away",
+        "op": "==",
+        "value": true
+      },
+      "do": [
+        {
+          "do": "giveItem",
+          "item": "sausage"
+        },
+        {
+          "do": "disableHotspot",
+          "target": "hotspot:sausages"
+        },
+        {
+          "do": "narrate",
+          "text": "kitchen.take_sausage"
+        }
+      ]
+    },
+    {
+      "id": "take_sausage_denied",
+      "on": {
+        "type": "interact",
+        "verb": "take",
+        "target": "hotspot:sausages"
+      },
+      "do": [
+        {
+          "do": "say",
+          "who": "cook",
+          "text": "kitchen.cook.slap"
+        }
+      ]
+    }
+  ]
+}

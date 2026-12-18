@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/variables.schema.json",
+  "title": "Variables (variables.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "variables"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "initial"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "type": {
+            "enum": [
+              "bool",
+              "int",
+              "string"
+            ]
+          },
+          "initial": {
+            "$ref": "common.schema.json#/$defs/literal"
+          },
+          "note": {
+            "$ref": "common.schema.json#/$defs/note"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

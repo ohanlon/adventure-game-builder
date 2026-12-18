@@ -1,0 +1,55 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "mini",
+  "title": "game.title",
+  "defaultLanguage": "en",
+  "resolution": {
+    "width": 320,
+    "height": 200
+  },
+  "startRoom": "arena",
+  "player": "pip",
+  "seed": 1,
+  "verbs": [
+    {
+      "id": "walk",
+      "name": "verb.walk",
+      "walkFirst": false
+    },
+    {
+      "id": "look",
+      "name": "verb.look",
+      "walkFirst": false
+    },
+    {
+      "id": "use",
+      "name": "verb.use"
+    },
+    {
+      "id": "inventory",
+      "name": "verb.inv",
+      "walkFirst": false
+    }
+  ],
+  "fallbacks": {
+    "look": ["fb.look"]
+  },
+  "customActions": [
+    {
+      "name": "demo.shake",
+      "kind": "action",
+      "blocking": false,
+      "description": "Screen shake (engine specific)."
+    },
+    {
+      "name": "demo.is_tuesday",
+      "kind": "condition",
+      "stubResult": false
+    }
+  ],
+  "ui": {
+    "textMaxWidth": 120,
+    "iconBar": "top",
+    "iconBarHeight": 24
+  }
+}

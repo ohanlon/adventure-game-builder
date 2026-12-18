@@ -1,0 +1,254 @@
+{
+ "formatVersion": "1.0.0",
+ "project": "samples/thistlewick",
+ "note": "Each case starts the sample in `room` carrying `inventory`; the parser must return `expect` (an interact event, or a selectVerb) or fail with `error`.",
+ "cases": [
+  {
+   "name": "take with article",
+   "room": "hall",
+   "line": "take the duster",
+   "expect": {
+    "verb": "take",
+    "target": "hotspot:hall/duster",
+    "with": ""
+   }
+  },
+  {
+   "name": "synonym and case",
+   "room": "hall",
+   "line": "GRAB  feather   Duster!",
+   "expect": {
+    "verb": "take",
+    "target": "hotspot:hall/duster",
+    "with": ""
+   }
+  },
+  {
+   "name": "look at",
+   "room": "hall",
+   "line": "look at portrait",
+   "expect": {
+    "verb": "look",
+    "target": "hotspot:hall/portrait",
+    "with": ""
+   }
+  },
+  {
+   "name": "x is look",
+   "room": "hall",
+   "line": "x portrait",
+   "expect": {
+    "verb": "look",
+    "target": "hotspot:hall/portrait",
+    "with": ""
+   }
+  },
+  {
+   "name": "bare look is the room",
+   "room": "hall",
+   "line": "look",
+   "expect": {
+    "verb": "look",
+    "target": "room:hall",
+    "with": ""
+   }
+  },
+  {
+   "name": "talk to a character",
+   "room": "hall",
+   "line": "talk to lady",
+   "expect": {
+    "verb": "talk",
+    "target": "char:lady",
+    "with": ""
+   }
+  },
+  {
+   "name": "partial name",
+   "room": "hall",
+   "line": "speak thistlewick",
+   "expect": {
+    "verb": "talk",
+    "target": "char:lady",
+    "with": ""
+   }
+  },
+  {
+   "name": "go to an exit",
+   "room": "hall",
+   "line": "go to the kitchen",
+   "expect": {
+    "verb": "walk",
+    "target": "exit:hall/kitchen_door",
+    "with": ""
+   }
+  },
+  {
+   "name": "use item on thing",
+   "room": "hall",
+   "inventory": [
+    "duster"
+   ],
+   "line": "use duster on portrait",
+   "expect": {
+    "verb": "use",
+    "target": "hotspot:hall/portrait",
+    "with": "item:duster"
+   },
+   "disable": [
+    "hall/duster"
+   ]
+  },
+  {
+   "name": "thing with item",
+   "room": "hall",
+   "inventory": [
+    "duster"
+   ],
+   "line": "use portrait with the feather duster",
+   "expect": {
+    "verb": "use",
+    "target": "hotspot:hall/portrait",
+    "with": "item:duster"
+   },
+   "disable": [
+    "hall/duster"
+   ]
+  },
+  {
+   "name": "give item to character",
+   "room": "hall",
+   "inventory": [
+    "note"
+   ],
+   "line": "give note to lady",
+   "expect": {
+    "verb": "use",
+    "target": "char:lady",
+    "with": "item:note"
+   }
+  },
+  {
+   "name": "inventory word",
+   "room": "hall",
+   "line": "i",
+   "expect": {
+    "selectVerb": "inventory"
+   }
+  },
+  {
+   "name": "unknown verb",
+   "room": "hall",
+   "line": "dance wildly",
+   "error": {
+    "key": "builtin.parse.unknown_verb",
+    "args": {
+     "word": "dance"
+    }
+   }
+  },
+  {
+   "name": "verb without noun",
+   "room": "hall",
+   "line": "take",
+   "error": {
+    "key": "builtin.parse.what",
+    "args": {
+     "verb": "Take"
+    }
+   }
+  },
+  {
+   "name": "noun not here",
+   "room": "hall",
+   "line": "take sausages",
+   "error": {
+    "key": "builtin.parse.none",
+    "args": {
+     "noun": "sausages"
+    }
+   }
+  },
+  {
+   "name": "item not carried",
+   "room": "hall",
+   "line": "use brandy on portrait",
+   "error": {
+    "key": "builtin.parse.none",
+    "args": {
+     "noun": "brandy"
+    }
+   }
+  },
+  {
+   "name": "second object missing",
+   "room": "hall",
+   "inventory": [
+    "duster"
+   ],
+   "line": "use duster",
+   "error": {
+    "key": "builtin.parse.second",
+    "args": {
+     "verb": "Use",
+     "noun": "duster"
+    }
+   },
+   "disable": [
+    "hall/duster"
+   ]
+  },
+  {
+   "name": "ambiguous noun",
+   "room": "library",
+   "inventory": [
+    "cellar_key"
+   ],
+   "vars": {},
+   "enable": [
+    "library/spare_key"
+   ],
+   "line": "look key",
+   "error": {
+    "key": "builtin.parse.which",
+    "args": {
+     "options": "cellar key or iron key"
+    }
+   }
+  },
+  {
+   "name": "two words disambiguate",
+   "room": "library",
+   "inventory": [
+    "cellar_key"
+   ],
+   "enable": [
+    "library/spare_key"
+   ],
+   "line": "look iron key",
+   "expect": {
+    "verb": "look",
+    "target": "hotspot:library/spare_key",
+    "with": ""
+   }
+  },
+  {
+   "name": "second object on a verb that takes none",
+   "room": "hall",
+   "line": "take duster with portrait",
+   "error": {
+    "key": "builtin.parse.cant",
+    "args": {}
+   }
+  },
+  {
+   "name": "empty line says nothing",
+   "room": "hall",
+   "line": "   ",
+   "error": {
+    "key": "",
+    "args": {}
+   }
+  }
+ ]
+}

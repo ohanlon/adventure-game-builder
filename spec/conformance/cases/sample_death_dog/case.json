@@ -1,0 +1,4 @@
+{
+  "project": "samples/thistlewick",
+  "note": "Plain sausage rule (absent item ignored), death by dog, instant retry restores room-entry autosave."
+}

@@ -1,0 +1,9 @@
+{
+  "name": "com.quipquest.runtime",
+  "displayName": "QuipQuest Runtime",
+  "version": "0.5.0",
+  "unity": "2021.3",
+  "description": "Plays QuipQuest adventure game projects (JSON data). The core is engine-neutral C# that passes the shared conformance suite; the player is a thin IMGUI adapter.",
+  "keywords": ["adventure", "point-and-click", "quipquest"],
+  "author": { "name": "QuipQuest" }
+}

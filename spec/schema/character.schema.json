@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/character.schema.json",
+  "title": "Character (characters/<id>.character.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "id",
+    "name"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/textKey"
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/note"
+    },
+    "isPlayer": {
+      "type": "boolean",
+      "default": false
+    },
+    "speechColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "height": {
+      "type": "integer",
+      "description": "Unscaled pixel height, used to place speech above the head."
+    },
+    "walkSpeed": {
+      "type": "integer",
+      "default": 64,
+      "description": "Unscaled pixels per second."
+    },
+    "talkable": {
+      "type": "boolean",
+      "default": true
+    },
+    "polygonHalfWidth": {
+      "type": "integer",
+      "default": 8
+    },
+    "startRoom": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "startAt": {
+      "$ref": "common.schema.json#/$defs/point"
+    },
+    "animations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "asset"
+        ],
+        "properties": {
+          "asset": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "integer"
+          },
+          "loop": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Keys: idle_<dir>, walk_<dir>, talk_<dir>, or custom ids."
+    },
+    "responses": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/textKey"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra words or phrases the text parser accepts for this thing (phase 4)."
+    }
+  },
+  "additionalProperties": false
+}

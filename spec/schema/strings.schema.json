@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quipquest.invalid/schema/1.0/strings.schema.json",
+  "title": "Text table (text/<lang>.json)",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "language",
+    "strings"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "strings": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Placeholders: {varid} inserts a variable; {{ and }} are literal braces; \\n is a line break."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+.godot/
+*.import
+dist/
+runtimes/dotnet/**/bin/
+runtimes/dotnet/**/obj/
+runtimes/unreal/conformance/out/
+runtimes/unity/TestProject/Library/
+runtimes/unity/TestProject/Temp/
+runtimes/unity/TestProject/Logs/
+runtimes/unity/TestProject/UserSettings/
+runtimes/unity/TestProject/obj/
+runtimes/unity/TestProject/*.csproj
+runtimes/unity/TestProject/*.sln
+.claude/

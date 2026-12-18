@@ -1,0 +1,70 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "thistlewick",
+  "title": "game.title",
+  "gameVersion": "0.2.0",
+  "defaultLanguage": "en",
+  "languages": ["en"],
+  "resolution": {
+    "width": 320,
+    "height": 200
+  },
+  "startRoom": "hall",
+  "player": "dolly",
+  "seed": 7,
+  "verbs": [
+    {
+      "id": "walk",
+      "name": "verb.walk",
+      "walkFirst": false,
+      "synonyms": ["go", "walk"]
+    },
+    {
+      "id": "look",
+      "name": "verb.look",
+      "walkFirst": false,
+      "synonyms": ["look", "examine", "x"]
+    },
+    {
+      "id": "use",
+      "name": "verb.use",
+      "synonyms": ["use", "give", "put"],
+      "needsSecond": true
+    },
+    {
+      "id": "talk",
+      "name": "verb.talk",
+      "synonyms": ["talk", "speak"]
+    },
+    {
+      "id": "take",
+      "name": "verb.take",
+      "synonyms": ["take", "get", "grab"]
+    },
+    {
+      "id": "inventory",
+      "name": "verb.inventory",
+      "walkFirst": false
+    }
+  ],
+  "fallbacks": {
+    "look": ["fb.look.1", "fb.look.2", "fb.look.3"],
+    "use": ["fb.use.1", "fb.use.2"],
+    "take": ["fb.take.1", "fb.take.2"],
+    "talk": ["fb.talk.1", "fb.talk.2"],
+    "walk": ["fb.walk.1"],
+    "use_with": ["fb.usewith.1", "fb.usewith.2"]
+  },
+  "ui": {
+    "textMaxWidth": 200,
+    "textMargin": 4,
+    "textTicksPerChar": 2,
+    "textMinTicks": 45,
+    "iconBar": "top",
+    "iconBarHeight": 24,
+    "iconCellWidth": 32,
+    "inventoryColumns": 4,
+    "inventoryCell": 32,
+    "parser": true
+  }
+}

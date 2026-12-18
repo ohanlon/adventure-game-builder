@@ -1,0 +1,66 @@
+{"ev":"step","n":0,"tick":0}
+{"ev":"room.enter","firstEnter":true,"marker":"start","room":"hall","tick":0}
+{"asset":"mus_manor","ev":"music","loop":true,"tick":0}
+{"ev":"rule.fired","rule":"hall_intro","scope":"room","tick":0}
+{"ev":"narrate","key":"hall.intro","lines":["Thistlewick Hall, five o'clock.","The guests arrive at six and his","lordship's trousers have left","without him."],"rect":[64,28,192,36],"tick":0,"ticks":214,"who":"narrator"}
+{"ev":"checkpoint","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","slot":0,"tick":214}
+{"ev":"state.hash","hash":"a946f3b22b31d25c60c814b2870200b62be6279c27dfe8961a8af90e38915a0d","tick":215}
+{"ev":"step","n":1,"tick":215}
+{"ev":"input","kind":"interact","target":"hotspot:hall/duster","tick":215,"verb":"take","with":""}
+{"ev":"interaction","target":"hotspot:hall/duster","tick":215,"verb":"take","via":"rule:take_duster"}
+{"ev":"rule.fired","rule":"take_duster","scope":"room","tick":215}
+{"ev":"inv.add","item":"duster","tick":215}
+{"ev":"hotspot.enabled","target":"hotspot:hall/duster","tick":215,"value":false}
+{"ev":"narrate","key":"hall.take_duster","lines":["You take the duster. Every butler","needs a weapon of choice."],"rect":[61,28,198,18],"tick":215,"ticks":118,"who":"narrator"}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":216}
+{"ev":"step","n":2,"tick":216}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":334}
+{"ev":"step","n":3,"tick":334}
+{"ev":"save","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","slot":1,"tick":334}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":335}
+{"ev":"step","n":4,"tick":335}
+{"ev":"input","kind":"interact","target":"char:lady","tick":335,"verb":"talk","with":""}
+{"ev":"interaction","target":"char:lady","tick":335,"verb":"talk","via":"rule:talk_lady"}
+{"ev":"rule.fired","rule":"talk_lady","scope":"room","tick":335}
+{"dialogue":"lady_chat","ev":"dialogue.start","tick":335}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":335}
+{"ev":"say","key":"dlg.lady.greet","lines":["Dolly, darling. You look","positively furtive. It suits you."],"rect":[118,93,198,18],"tick":335,"ticks":116,"who":"lady"}
+{"ev":"state.hash","hash":"0e0f8b89b6c60e317c4a3212314968c6ee0a282c6b472fb46ffbf6d73f8e1040","tick":336}
+{"ev":"step","n":5,"tick":336}
+{"ev":"var.set","new":true,"old":false,"tick":451,"var":"lady_met"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"trousers","key":"dlg.lady.opt.trousers"},{"id":"flatter","key":"dlg.lady.opt.flatter"},{"id":"insult","key":"dlg.lady.opt.insult"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":451}
+{"ev":"state.hash","hash":"c50a4845278297210ef979220ea10274ec17e6453c786268d37564058e3ea740","tick":452}
+{"ev":"step","n":6,"tick":452}
+{"ev":"input.ignored","kind":"save","reason":"busy","tick":452}
+{"ev":"state.hash","hash":"c50a4845278297210ef979220ea10274ec17e6453c786268d37564058e3ea740","tick":453}
+{"ev":"step","n":7,"tick":453}
+{"ev":"input","index":0,"kind":"chooseOption","tick":453}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":0,"node":"menu","option":"trousers","tick":453}
+{"ev":"say","key":"dlg.lady.trousers","lines":["Last seen being dragged into the","garden by Duchess. She has a","weakness for tweed."],"rect":[124,84,192,27],"tick":453,"ticks":162,"who":"lady"}
+{"ev":"state.hash","hash":"afae00eefbcbc921d8a7811811410317f89979d8c68e4ce8803e241b6dfc1737","tick":454}
+{"ev":"step","n":8,"tick":454}
+{"ev":"say","key":"dlg.dolly.trousers","lines":["Of course she does."],"rect":[103,118,114,9],"tick":615,"ticks":45,"who":"dolly"}
+{"ev":"var.set","new":true,"old":false,"tick":660,"var":"knows_dog"}
+{"award":"learned_dog","ev":"score","points":5,"tick":660,"total":5}
+{"dialogue":"lady_chat","ev":"dialogue.node","node":"menu","tick":660}
+{"ev":"say","key":"dlg.lady.again","lines":["Yes, darling? Make it","interesting."],"rect":[167,93,126,18],"tick":660,"ticks":68,"who":"lady"}
+{"dialogue":"lady_chat","ev":"dialogue.options","node":"menu","options":[{"id":"flatter","key":"dlg.lady.opt.flatter"},{"id":"insult","key":"dlg.lady.opt.insult"},{"id":"leave","key":"dlg.lady.opt.leave"}],"tick":728}
+{"ev":"state.hash","hash":"0a931c59d23a18d64c6f7a5c244120f7e2066894c5b8302d3f58b0a61a7aae70","tick":729}
+{"ev":"step","n":9,"tick":729}
+{"ev":"input","index":2,"kind":"chooseOption","tick":729}
+{"dialogue":"lady_chat","ev":"dialogue.chosen","index":2,"node":"menu","option":"leave","tick":729}
+{"ev":"say","key":"dlg.dolly.leave","lines":["That will be all, madam. I shall","resume my dusting."],"rect":[64,109,192,18],"tick":729,"ticks":102,"who":"dolly"}
+{"ev":"state.hash","hash":"c7a077f827329de074273db9239d510ad571411dfbf8135784f325761aaabafe","tick":730}
+{"ev":"step","n":10,"tick":730}
+{"dialogue":"lady_chat","ev":"dialogue.end","tick":831}
+{"ev":"state.hash","hash":"c7a077f827329de074273db9239d510ad571411dfbf8135784f325761aaabafe","tick":832}
+{"ev":"step","n":11,"tick":832}
+{"ev":"restore","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","slot":1,"tick":832}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":833}
+{"ev":"step","n":12,"tick":833}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":835}
+{"ev":"step","n":13,"tick":835}
+{"ev":"input","kind":"interact","target":"item:duster","tick":835,"verb":"look","with":""}
+{"ev":"interaction","target":"item:duster","tick":835,"verb":"look","via":"response"}
+{"ev":"narrate","key":"item.duster.look","lines":["A feather duster. It has seen","more action than you have this","year."],"rect":[70,28,180,27],"tick":835,"ticks":132,"who":"narrator"}
+{"ev":"state.hash","hash":"0a7996c99edf23501c438ecfe94dea809bea3a24ceb2e20069da210025414c57","tick":836}

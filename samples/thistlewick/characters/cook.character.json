@@ -1,0 +1,27 @@
+{
+  "formatVersion": "1.0.0",
+  "id": "cook",
+  "name": "char.cook.name",
+  "speechColor": "#ffc27a",
+  "height": 36,
+  "walkSpeed": 50,
+  "polygonHalfWidth": 10,
+  "startRoom": "kitchen",
+  "startAt": [120, 150],
+  "animations": {
+    "idle_s": {
+      "asset": "cook_sprite",
+      "frames": 1,
+      "fps": 1,
+      "loop": true
+    },
+    "wave": {
+      "asset": "cook_sprite",
+      "frames": 4,
+      "fps": 8
+    }
+  },
+  "responses": {
+    "look": "char.cook.look"
+  }
+}
